@@ -1,0 +1,290 @@
+{
+ "kesim": "2013-01-01",
+ "egitim": {
+  "n": 6490,
+  "pozitif": 601,
+  "oran": 9.26,
+  "donem": [
+   "2006-05-02",
+   "2012-12-31"
+  ]
+ },
+ "test": {
+  "n": 3811,
+  "pozitif": 584,
+  "oran": 15.32,
+  "donem": [
+   "2013-01-02",
+   "2015-12-31"
+  ]
+ },
+ "ozellik": {
+  "sayisal": [
+   "sure_vaat",
+   "log_tutar",
+   "log_miktar",
+   "paket_fiyat",
+   "birim_fiyat",
+   "paket_adet",
+   "po_ay",
+   "vaat_ay",
+   "g_satici",
+   "g_ulke",
+   "g_molekul",
+   "g_uretim_tesisi"
+  ],
+  "kategorik": [
+   "satici",
+   "ulke",
+   "urun_grubu",
+   "alt_sinif",
+   "inco",
+   "sevk_modu"
+  ],
+  "ikili": [
+   "dogrudan",
+   "kritik"
+  ],
+  "toplam": 20
+ },
+ "kullanilmayan": [
+  "teslim",
+  "kayit",
+  "gecikme",
+  "sure_gercek",
+  "navlun",
+  "agirlik",
+  "kayit_gecikmesi",
+  "tam_gun"
+ ],
+ "sonuc": {
+  "Genel ortalama (temel)": {
+   "auc": null,
+   "auc_gg": null,
+   "pr_auc": 0.1532,
+   "brier": 0.13343
+  },
+  "Satıcının geçmiş oranı (temel)": {
+   "auc": 0.7022,
+   "auc_gg": [
+    0.687,
+    0.717
+   ],
+   "pr_auc": 0.2562,
+   "brier": 0.12879
+  },
+  "Tek bayrak: RDC kanalı mı (temel)": {
+   "auc": 0.748,
+   "auc_gg": [
+    0.73,
+    0.764
+   ],
+   "pr_auc": 0.2796,
+   "brier": 0.32695
+  },
+  "Lojistik regresyon": {
+   "auc": 0.6543,
+   "auc_gg": [
+    0.635,
+    0.674
+   ],
+   "pr_auc": 0.2109,
+   "brier": 0.13611,
+   "ust10": {
+    "oran": 13.61,
+    "lift": 0.89,
+    "yakalanan": 8.9
+   },
+   "ust20": {
+    "oran": 20.97,
+    "lift": 1.37,
+    "yakalanan": 27.4
+   }
+  },
+  "Gradyan artırma": {
+   "auc": 0.6742,
+   "auc_gg": [
+    0.653,
+    0.694
+   ],
+   "pr_auc": 0.2335,
+   "brier": 0.13388,
+   "ust10": {
+    "oran": 25.92,
+    "lift": 1.69,
+    "yakalanan": 17.0
+   },
+   "ust20": {
+    "oran": 26.34,
+    "lift": 1.72,
+    "yakalanan": 34.4
+   }
+  }
+ },
+ "kanal_ici": [
+  {
+   "kanal": "Doğrudan sevkiyat",
+   "n": 2149,
+   "pozitif": 84,
+   "taban": 3.91,
+   "gb_auc": 0.6973,
+   "satici_gecmisi_auc": 0.6179,
+   "gb_pr_auc": 0.0887
+  },
+  {
+   "kanal": "RDC sevkiyatı",
+   "n": 1662,
+   "pozitif": 500,
+   "taban": 30.08,
+   "gb_auc": 0.5235,
+   "satici_gecmisi_auc": 0.5,
+   "gb_pr_auc": 0.3157
+  }
+ ],
+ "dilim": [
+  {
+   "dilim": 1,
+   "oran": 25.98,
+   "lift": 1.7,
+   "n": 381
+  },
+  {
+   "dilim": 2,
+   "oran": 26.77,
+   "lift": 1.75,
+   "n": 381
+  },
+  {
+   "dilim": 3,
+   "oran": 21.78,
+   "lift": 1.42,
+   "n": 381
+  },
+  {
+   "dilim": 4,
+   "oran": 19.42,
+   "lift": 1.27,
+   "n": 381
+  },
+  {
+   "dilim": 5,
+   "oran": 16.8,
+   "lift": 1.1,
+   "n": 381
+  },
+  {
+   "dilim": 6,
+   "oran": 13.12,
+   "lift": 0.86,
+   "n": 381
+  },
+  {
+   "dilim": 7,
+   "oran": 11.81,
+   "lift": 0.77,
+   "n": 381
+  },
+  {
+   "dilim": 8,
+   "oran": 10.76,
+   "lift": 0.7,
+   "n": 381
+  },
+  {
+   "dilim": 9,
+   "oran": 5.51,
+   "lift": 0.36,
+   "n": 381
+  },
+  {
+   "dilim": 10,
+   "oran": 1.31,
+   "lift": 0.09,
+   "n": 382
+  }
+ ],
+ "kalibrasyon": [
+  {
+   "tahmin": 0.1,
+   "gerceklesen": 2.52
+  },
+  {
+   "tahmin": 0.47,
+   "gerceklesen": 7.14
+  },
+  {
+   "tahmin": 1.15,
+   "gerceklesen": 11.76
+  },
+  {
+   "tahmin": 2.46,
+   "gerceklesen": 12.58
+  },
+  {
+   "tahmin": 5.2,
+   "gerceklesen": 17.02
+  },
+  {
+   "tahmin": 9.2,
+   "gerceklesen": 22.27
+  },
+  {
+   "tahmin": 15.62,
+   "gerceklesen": 22.85
+  },
+  {
+   "tahmin": 32.98,
+   "gerceklesen": 26.47
+  }
+ ],
+ "onem": [
+  {
+   "ozellik": "Satıcının geçmiş geç oranı",
+   "onem": 0.08819
+  },
+  {
+   "ozellik": "Üretim tesisinin geçmiş oranı",
+   "onem": 0.01731
+  },
+  {
+   "ozellik": "Miktar (log)",
+   "onem": 0.0163
+  },
+  {
+   "ozellik": "Molekülün geçmiş geç oranı",
+   "onem": 0.01536
+  },
+  {
+   "ozellik": "Ülkenin geçmiş geç oranı",
+   "onem": 0.01456
+  },
+  {
+   "ozellik": "Satır tutarı (log)",
+   "onem": 0.01288
+  },
+  {
+   "ozellik": "Birim fiyat",
+   "onem": 0.01235
+  },
+  {
+   "ozellik": "Ülke",
+   "onem": 0.00613
+  },
+  {
+   "ozellik": "Vaat edilen tedarik süresi (gün)",
+   "onem": 0.00408
+  },
+  {
+   "ozellik": "Birinci basamak ürün mü",
+   "onem": 0.00408
+  },
+  {
+   "ozellik": "Sevk modu",
+   "onem": 0.00282
+  },
+  {
+   "ozellik": "Satıcı",
+   "onem": 0.00266
+  }
+ ]
+}

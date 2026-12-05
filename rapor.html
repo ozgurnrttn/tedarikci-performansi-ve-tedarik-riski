@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tedarikçi Performansı ve Tedarik Riski — SCMS</title>
+<meta name="description" content="10 bin gerçek sağlık ürünü sevkiyatında tedarikçi teslimat güvenilirliği, tedarik süresi değişkenliği, fiyat seyri, bileşik tedarikçi skoru, duyarlılık analizi ve etki×olasılık risk matrisi.">
+<style>
+:root{
+ --bg:#0b0a11; --bg2:#0f0e16; --panel:#14121d; --panel2:#191624; --cizgi:#2a2738;
+ --tx:#e8e6f0; --tx2:#b2bed6; --tx3:#8793ad;
+ --ac:#8b5cf6; --ac2:#22d3ee; --ac3:#f472b6; --w:#fbbf24; --ok:#34d399;
+ --ch-a:#8b5cf6; --ch-b:#22d3ee; --ch-c:#f472b6; --ch-w:#fbbf24;
+ --ch-grid:#2a2738; --ch-tx:#b2bed6; --ch-tx2:#8793ad; --ch-panel:#14121d; --ch-g:#34d399; --ch-kontrast:#0b0a11;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);
+ font:400 16px/1.72 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased}
+.sar{max-width:900px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Outfit","Inter",-apple-system,"Segoe UI",sans-serif;line-height:1.22;letter-spacing:-.015em}
+h2{font-size:27px;margin:62px 0 14px;font-weight:650}
+h3{font-size:19px;margin:34px 0 10px;font-weight:600;color:var(--tx)}
+p{margin:0 0 15px}
+a{color:var(--ac2)}
+strong{color:#fff;font-weight:600}
+em{color:var(--tx2)}
+code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.88em;
+ background:var(--panel2);padding:1px 6px;border-radius:5px;color:var(--ac2)}
+/* kapak */
+.kapak{background:
+  radial-gradient(1100px 440px at 8% -8%, rgba(139,92,246,.26), transparent 62%),
+  radial-gradient(760px 380px at 92% 4%, rgba(34,211,238,.13), transparent 60%),
+  linear-gradient(180deg,#120f1d 0%,var(--bg) 100%);
+  border-bottom:1px solid var(--cizgi);padding:62px 0 42px}
+.etiket{display:inline-block;font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;
+ color:var(--ac2);border:1px solid rgba(34,211,238,.34);border-radius:999px;padding:5px 13px;margin-bottom:22px}
+.kapak h1{font-size:clamp(30px,5.6vw,50px);margin:0 0 18px;font-weight:700}
+.kapak h1 span{color:var(--ac)}
+.ozet-cumle{font-size:17.5px;color:var(--tx2);max-width:700px;margin:0 0 30px}
+.kunye{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1px;
+ background:var(--cizgi);border:1px solid var(--cizgi);border-radius:12px;overflow:hidden;margin-top:28px}
+.kunye>div{background:var(--bg2);padding:15px 17px}
+.kunye dt{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--tx3);margin-bottom:6px}
+.kunye dd{margin:0;font-size:14.5px;color:var(--tx);font-weight:500}
+.kunye dd a{color:var(--tx);text-decoration:underline;text-decoration-color:var(--ac2);text-underline-offset:3px}
+.kunye dd small{display:block;color:var(--tx3);font-weight:400;font-size:12.5px;margin-top:3px}
+/* kpi */
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:26px 0 8px}
+.kpi>div{background:var(--panel);border:1px solid var(--cizgi);border-radius:12px;padding:16px 17px}
+.kpi .d{font:650 27px/1.1 "Outfit","Inter",sans-serif;color:var(--ac);letter-spacing:-.02em}
+.kpi .d.c2{color:var(--ac2)} .kpi .d.c3{color:var(--ac3)} .kpi .d.cw{color:var(--w)}
+.kpi .e{font-size:12.5px;color:var(--tx3);margin-top:5px;line-height:1.45}
+/* icindekiler */
+.toc{background:var(--panel);border:1px solid var(--cizgi);border-radius:13px;padding:20px 24px;margin:34px 0}
+.toc h2{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--tx3);margin:0 0 12px}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px}
+.toc li{margin:5px 0;font-size:14.5px}
+.toc a{color:var(--tx2);text-decoration:none}
+.toc a:hover{color:var(--ac2)}
+/* kutular */
+.kutu{background:var(--panel);border:1px solid var(--cizgi);border-left:3px solid var(--ac);
+ border-radius:10px;padding:16px 20px;margin:22px 0}
+.kutu.uyari{border-left-color:var(--w)}
+.kutu.iyi{border-left-color:var(--ok)}
+.kutu.dikkat{border-left-color:var(--ac3)}
+.kutu p:last-child{margin-bottom:0}
+.kutu .bas{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+ color:var(--ac);margin-bottom:7px;font-weight:600}
+.kutu.uyari .bas{color:var(--w)} .kutu.iyi .bas{color:var(--ok)} .kutu.dikkat .bas{color:var(--ac3)}
+/* tablo */
+.tablo{overflow-x:auto;margin:20px 0;border:1px solid var(--cizgi);border-radius:11px;
+ -webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:540px}
+th,td{padding:9px 13px;text-align:left;border-bottom:1px solid var(--cizgi);vertical-align:top}
+th{background:var(--panel2);font-weight:600;color:var(--tx);font-size:12.5px;
+ letter-spacing:.04em;position:sticky;top:0}
+td.s,th.s{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(139,92,246,.05)}
+caption{caption-side:bottom;text-align:left;padding:10px 13px;font-size:12.5px;color:var(--tx3)}
+/* grafik */
+figure{margin:26px 0;background:var(--panel);border:1px solid var(--cizgi);border-radius:13px;
+ padding:18px 20px 14px}
+figcaption{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--tx3);
+ margin-bottom:14px;font-weight:600}
+svg.grafik{display:block;width:100%;height:auto}
+figure svg.grafik[viewBox^="0 0 380"]{max-width:430px;margin:0 auto}
+figure .not{margin:10px 0 0;font-size:13.5px;color:var(--tx2);line-height:1.6}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:6px 0}
+li::marker{color:var(--ac)}
+.ayrac{height:1px;background:var(--cizgi);margin:52px 0;border:0}
+footer{border-top:1px solid var(--cizgi);margin-top:64px;padding:30px 0 56px;
+ color:var(--tx3);font-size:13.5px}
+@media(max-width:720px){
+ body{font-size:15.5px}
+ h2{font-size:23px;margin-top:48px}
+ .toc ol{columns:1}
+ figure{overflow-x:auto;padding:14px 14px 10px}
+ figure svg.grafik[viewBox^="0 0 790"]{min-width:640px}
+ figure svg.grafik[viewBox^="0 0 380"]{min-width:0}
+ figcaption,figure .not{position:sticky;left:0;max-width:calc(100vw - 70px)}
+ figure:has(svg.grafik[viewBox^="0 0 790"]) figcaption::after{content:" ⟷ yana kaydırın";color:var(--ac2);letter-spacing:0;text-transform:none;font-weight:400}
+}
+@media print{
+ body{background:#fff;color:#111} .toc{display:none}
+ figure,.kutu,.kpi>div{break-inside:avoid}
+}
+</style></head>
+<body>
+
+<header class="kapak"><div class="sar">
+ <span class="etiket">Tedarik zinciri &amp; operasyon analitiği · vaka çalışması</span>
+ <h1>Tedarikçi Performansı ve <span>Tedarik Riski</span></h1>
+ <p class="ozet-cumle">Dokuz yıllık, 10 324 satırlık gerçek bir sağlık ürünü
+ tedarik kaydında 72 tedarikçiyi teslimat güvenilirliği, tedarik süresi, fiyat ve
+ yoğunlaşma açısından değerlendirdim. Raporun ilk bulgusu bir ölçüm sorunu: teslim tarihinin
+ büyük bölümü bağımsız olarak gözlenmiş görünmüyor. Bu yüzden önce hangi metriğin ölçülebilir
+ olduğunu kurdum, sonra ölçülebilir olanlarla tedarikçi skoru ve etki×olasılık risk matrisi
+ oluşturdum.</p>
+ <dl class="kunye">
+  <div><dt>Veri dönemi</dt><dd>02.05.2006 – 14.09.2015<small>yaklaşık 9,5 yıl</small></dd></div>
+  <div><dt>Veri kaynağı</dt><dd><a href="https://www.kaggle.com/datasets/divyeshardeshana/supply-chain-shipment-pricing-data" target="_blank" rel="noopener">SCMS Delivery History (USAID / PEPFAR)</a><small>gerçek, anonimleştirilmemiş · resmî portal erişime kapalı</small></dd></div>
+  <div><dt>Analiz birimi</dt><dd>Sipariş satırı<small>4 900 doğrudan sevkiyat · 72 tedarikçi · 40 ülke</small></dd></div>
+ </dl>
+</div></header>
+
+<main class="sar">
+
+<div class="kpi">
+ <div><div class="d">542 mn $</div><div class="e">doğrudan tedarikçi harcaması<br>4 900 sipariş satırı</div></div>
+ <div><div class="d c2">%5,3</div><div class="e">geç teslim oranı<br>tutarla ağırlıklı %10,4</div></div>
+ <div><div class="d c3">79 gün</div><div class="e">tedarik süresi standart sapması<br>medyan süre 92 gün</div></div>
+ <div><div class="d cw">30/47</div><div class="e">molekülde tedarik yoğunlaşması<br>harcamanın %50'si</div></div>
+</div>
+
+<nav class="toc">
+ <h2>İçindekiler</h2>
+ <ol>
+  <li><a href="#ozet">Yönetici özeti</a></li>
+  <li><a href="#veri">Veri kapsamı ve sözlüğü</a></li>
+  <li><a href="#hazirlik">Veri hazırlama kararları</a></li>
+  <li><a href="#olcum">Teslim tarihi gerçekten ölçülmüş mü?</a></li>
+  <li><a href="#metrik">Metrik sözlüğü ve formüller</a></li>
+  <li><a href="#teslimat">Teslimat performansı ve trendler</a></li>
+  <li><a href="#sure">Tedarik süresi ve değişkenliği</a></li>
+  <li><a href="#kirilim">Kategori, bölge ve hacim etkisi</a></li>
+  <li><a href="#fiyat">Fiyat değişimi ve maliyet</a></li>
+  <li><a href="#skor">Bileşik tedarikçi skoru</a></li>
+  <li><a href="#risk">Tedarik riski: etki × olasılık</a></li>
+  <li><a href="#model">Gecikme riski tahmini</a></li>
+  <li><a href="#oneri">Öneriler</a></li>
+  <li><a href="#sinir">Sınırlamalar</a></li>
+ </ol>
+</nav>
+
+<section id="ozet">
+<h2>1 · Yönetici özeti</h2>
+
+<p>Bu rapor, ABD hükümetinin PEPFAR programı kapsamında 40 ülkeye gönderilen HIV ilaçları
+ve test kitlerinin dokuz yıllık tedarik kaydını inceliyor. Dosyada 10 324 sipariş
+satırı var; bunların 4 900'ü bir tedarikçiden doğrudan sevkiyat
+(542 mn $), 5 401'i ise bölgesel depodan çıkış. Tedarikçi performansı
+yalnızca ilk gruptan ölçülebilir: ikinci grubun &quot;tedarikçisi&quot; bir firma değil, programın kendi
+deposudur.</p>
+
+<p><strong>Birinci bulgu bir ölçüm sorunu.</strong> Doğrudan sevkiyatların
+%86,5'inde teslim tarihi, vaat edilen tarihe <em>birebir</em>
+eşit. Gerçek lojistikte bu oran bu kadar yüksek olmaz. Bazı tedarikçilerde oran %97–100'e çıkıyor.
+En olası açıklama, teslim tarihinin bağımsız olarak gözlenmek yerine planlanan tarihten
+kopyalanmasıdır. Aynı dosyada depo çıkışlı sevkiyatların tam-gün oranı 2010 sonrasında
+%6–22 bandında; yani veri setinin kendi içinde gerçekçi bir karşılaştırma noktası var.
+Bu nedenle rapordaki geç teslim oranları <strong>alt sınır</strong> olarak okunmalıdır.</p>
+
+<p><strong>İkinci bulgu, ölçülebilen asıl riskin gecikme değil değişkenlik olması.</strong>
+Doğrudan sevkiyatlarda geç teslim oranı yalnızca %5,3, ama sipariş–teslim
+süresinin standart sapması 79 gün: medyan süre 92
+günken %95'lik dilim 270 güne çıkıyor. Tedarikçi bazında σ
+43 ile 133 gün arasında.
+Teslimat &quot;zamanında&quot; görünürken planlama ufku bu kadar oynaksa, stok tutmanın maliyeti
+gecikmenin maliyetinden büyüktür.</p>
+
+<p><strong>Üçüncü bulgu yoğunlaşma.</strong> Harcama yapılan 47 molekülün
+30'unda tek bir tedarikçi harcamanın yarısından fazlasını alıyor; bu moleküller
+toplam harcamanın %50'sini oluşturuyor.
+10 molekülde yalnızca tek tedarikçi var ve bunların hepsi birinci basamak ürün.
+12 molekül tek bir üretim tesisine bağlı.</p>
+
+<p><strong>Dördüncü bulgu fiyatta.</strong> Eşdeğer ürün bazında birim fiyat endeksi 2006'da 100
+iken 2012'de 58'e indi, 2015'te
+76'ya geri çıktı. Aynı ürünü aynı yıl içinde birden fazla
+tedarikçiden alırken en pahalı ile en ucuz arasındaki fark medyanda
+%40. Her satır o yılın en ucuz fiyatından alınsaydı teorik fark
+36,7 mn $ olurdu — kapsanan harcamanın
+%9,6'sı. Bu bir tasarruf hedefi değil, pazarlık payının üst sınırıdır.</p>
+
+<p><strong>Bileşik skor tek başına karar vermeye yetmiyor.</strong> Dört boyuttan üçünü
+ölçebildim; kalite boyutu veride yok. 20 tedarikçiyi puanlayıp ağırlıkları
+2 000 kez rastgele değiştirdiğimde
+<strong>19 tedarikçinin sırası 5 basamaktan fazla
+oynadı</strong> ve hiçbirinin sırası sabit kalmadı. Yalnızca uçlar sağlam:
+Hetero Labs ve Mylan Laboratories ağırlık ne olursa olsun üstte,
+Emcure Pharmaceuticals ile Cipla altta kalıyor. Ortadaki sıralama
+ağırlık seçiminin eseridir ve öyle sunulmalıdır.</p>
+
+<div class="kutu u">
+<h3>Ne ölçülebildi, ne ölçülemedi</h3>
+<p>Brief'in istediği dört KPI'dan ikisi bu veri setinde <strong>hesaplanamaz</strong>:
+kusur oranı (kusur/ret/kalite kaydı yok) ve sipariş karşılama oranı (sipariş edilen miktar yok).
+İptal oranı da hesaplanamaz; dosya yalnızca teslim edilmiş satırlardan oluşuyor. Bu metrikler
+raporda formülleriyle tanımlandı, hangi alanın gerekli olduğu yazıldı ve <em>sayı üretilmedi</em>.
+Tedarikçi skoru bu yüzden üç boyutludur ve kalite körlüğü skorun en büyük eksiğidir.</p>
+</div>
+</section>
+
+<hr class="ayrac">
+
+<section id="veri">
+<h2>2 · Veri kapsamı ve sözlüğü</h2>
+
+<p>Kaynak, SCMS (Supply Chain Management System) Delivery History veri seti: ABD Uluslararası
+Kalkınma Ajansı'nın PEPFAR programı kapsamında satın alınan antiretroviral ilaçlar ve HIV test
+kitlerinin sevkiyat kaydı. Tedarikçi unvanları, üretim tesisleri ve ülkeler gerçek ve açık;
+anonimleştirme yok. Veri 2006–2015 arasını kapsıyor.</p>
+
+<div class="kutu">
+<h3>Lisans ve kaynak notu</h3>
+<p>Veri setinin resmî evi <code>data.usaid.gov</code> idi; bu alan adı rapor hazırlanırken
+erişilemiyordu, bu yüzden dosya bir Kaggle aynasından alındı ve lisans ifadesi resmî sayfadan
+doğrulanamadı. Yaygın olarak aktarılan koşul <em>Attribution–NoDerivatives 4.0</em>. Bu nedenle
+ham veri bu projeyle birlikte dağıtılmıyor; raporda yalnızca toplulaştırılmış sonuçlar yer alıyor.
+USAID'in kendisi, ürün ve ülke kırılımında tedarik süresi ile maliyet sonuçlarının kesin
+olmayacağı uyarısını yayınlamıştı; bu rapordaki süre ve navlun bulguları o uyarıyla birlikte
+okunmalıdır.</p>
+</div>
+
+<div class="tablo"><table><thead><tr><th>Alan grubu</th><th>Sütun</th><th>Tip</th><th>Tanım ve kullanım</th><th>Veride</th></tr></thead><tbody><tr><td>Tedarikçi</td><td><code>Vendor</code></td><td>Metin</td><td>Satın almanın yapıldığı firma. Gerçek ticari unvanlar; anonimleştirilmemiş.</td><td>72 firma (doğrudan sevkiyat)</td></tr><tr><td>Tedarikçi</td><td><code>Manufacturing Site</code></td><td>Metin</td><td>Üretimin yapıldığı tesis. Bir tedarikçinin birden çok tesisi olabilir; tek tesise bağımlılık ayrı bir risktir.</td><td>84 tesis</td></tr><tr><td>Sipariş</td><td><code>PO / SO #</code></td><td>Metin</td><td>Satınalma siparişi numarası. Bir sipariş birden çok satır (kalem) içerebilir.</td><td>2 812 sipariş</td></tr><tr><td>Sipariş</td><td><code>ID</code></td><td>Sayısal</td><td>Satır (kalem) kimliği. Analiz birimi budur: bir siparişin bir ürün kalemi.</td><td>4 900 satır</td></tr><tr><td>Tarih</td><td><code>PO Sent to Vendor Date</code></td><td>Tarih</td><td>Siparişin tedarikçiye gönderildiği gün. Tedarik süresinin başlangıcı. RDC sevkiyatlarında yok.</td><td>%6,7 kaydedilmemiş</td></tr><tr><td>Tarih</td><td><code>Scheduled Delivery Date</code></td><td>Tarih</td><td><strong>Vaat edilen teslim tarihi.</strong> Geç teslim bu tarihe göre ölçülür.</td><td>%100 dolu</td></tr><tr><td>Tarih</td><td><code>Delivered to Client Date</code></td><td>Tarih</td><td><strong>Gerçekleşen teslim tarihi.</strong> Güvenilirliği 4. bölümde ayrıca sorgulanıyor.</td><td>%100 dolu</td></tr><tr><td>Tarih</td><td><code>Delivery Recorded Date</code></td><td>Tarih</td><td>Teslimin sisteme kaydedildiği gün. Teslim tarihinden ortalama 2,9 gün sonra.</td><td>1 908 satırda farklı</td></tr><tr><td>Miktar</td><td><code>Line Item Quantity</code></td><td>Sayısal</td><td>Teslim edilen paket sayısı. <em>Sipariş edilen</em> miktar veri setinde yok.</td><td>54,6 mn paket</td></tr><tr><td>Miktar</td><td><code>Unit of Measure (Per Pack)</code></td><td>Sayısal</td><td>Paket başına birim (tablet, test) sayısı. Birim fiyat bununla hesaplanır.</td><td>medyan 60</td></tr><tr><td>Fiyat</td><td><code>Pack Price / Unit Price</code></td><td>Sayısal ($)</td><td>Paket ve birim fiyatı. Birim fiyat = paket fiyatı ÷ paket içi birim; veride %100 tutarlı.</td><td>medyan birim 0,16 $</td></tr><tr><td>Fiyat</td><td><code>Line Item Value</code></td><td>Sayısal ($)</td><td>Satırın toplam tutarı. Harcama ağırlıkları buna dayanır.</td><td>542 mn $</td></tr><tr><td>Fiyat</td><td><code>Freight Cost (USD)</code></td><td>Sayısal ($)</td><td>Navlun. Satırların bir kısmında başka bir satıra referans verir; bunlar çözüldü.</td><td>2 340 referans çözüldü</td></tr><tr><td>Kategori</td><td><code>Product Group / Sub Classification</code></td><td>Kategorik</td><td>Ürün grubu (ARV, HRDT, ANTM, ACT, MRDT) ve alt sınıf (Adult, Pediatric, HIV test…).</td><td>5 grup · 6 alt sınıf</td></tr><tr><td>Kategori</td><td><code>Molecule/Test Type</code></td><td>Kategorik</td><td>Etken madde veya test tipi. Tedarikçi ikamesi bu düzeyde mümkündür.</td><td>83 molekül</td></tr><tr><td>Kategori</td><td><code>First Line Designation</code></td><td>0/1</td><td>Ürünün birinci basamak tedavide kullanılıp kullanılmadığı. Kritiklik ölçüsü olarak kullanıldı.</td><td>%73 kritik</td></tr><tr><td>Bölge</td><td><code>Country</code></td><td>Kategorik</td><td>Teslimatın yapıldığı ülke.</td><td>40 ülke</td></tr><tr><td>Lojistik</td><td><code>Shipment Mode / Vendor INCO Term</code></td><td>Kategorik</td><td>Sevk modu (hava, kara, deniz, hava charter) ve teslim şekli (EXW, DDP, FCA, CIP…).</td><td>4 mod · 7 INCO</td></tr><tr><td><span class="yok">Yok</span></td><td>—</td><td>—</td><td><strong>Kusur, ret, iade veya kalite denetimi kaydı.</strong> Veri setinde hiçbir alan bunu taşımıyor.</td><td>—</td></tr><tr><td><span class="yok">Yok</span></td><td>—</td><td>—</td><td><strong>Sipariş edilen miktar, iptal ve kısmi teslimat.</strong> Dosya yalnızca teslim edilmiş satırlardan oluşuyor.</td><td>—</td></tr></tbody><caption>Veri sözlüğü: analizde kullanılan alanlar ve veri setinde bulunmayan alanlar.</caption></table></div>
+
+<p class="not">Son iki satır, brief'te istenen ama veri setinde karşılığı olmayan alanları
+gösteriyor. Bu alanlar üretilmedi; eksiklikleri metrik sözlüğünde ve sınırlamalarda tekrar
+belirtiliyor.</p>
+</section>
+
+<hr class="ayrac">
+
+<section id="hazirlik">
+<h2>3 · Veri hazırlama kararları</h2>
+
+<p>Ham dosya 10 324 satır ve 33 sütun. Analize girmeden önce
+verilen kararlar ve her birinin kaç satırı etkilediği aşağıda. Hiçbiri sessizce uygulanmadı.</p>
+
+<h3>3.1 Depo çıkışlı sevkiyatlar tedarikçi performansından çıkarıldı</h3>
+<p>Satırların 5 404'ünde tedarikçi alanı
+<code>SCMS from RDC</code> — yani programın kendi bölgesel dağıtım deposu. Bunlar bir firmanın
+performansı değil, iç lojistik hareketidir; teslim şekli alanı da <code>N/A - From RDC</code>
+olarak boştur ve sipariş tarihi hiç kaydedilmemiştir. Tedarikçi değerlendirmesi bu yüzden
+yalnızca <strong>4 920 doğrudan sevkiyat</strong> satırında yapıldı.
+Depo kanalı atılmadı: ölçüm güvenilirliği bölümünde karşılaştırma noktası olarak kullanılıyor.</p>
+
+<h3>3.2 Sentinel tarih metinleri eksik kabul edildi</h3>
+<p>Tarih alanları her zaman tarih içermiyor. <code>PO Sent to Vendor Date</code> alanında
+5 404 satırda <code>N/A - From RDC</code>,
+328 satırda <code>Date Not Captured</code> yazıyor;
+<code>PQ First Sent to Client Date</code> alanında 2 476 satırda
+<code>Pre-PQ Process</code> var. Bunlar sıfır değil, eksik olarak işlendi. Tedarik süresi bu yüzden
+tüm doğrudan sevkiyatlarda değil, PO tarihi kayıtlı 4 586 satırda hesaplanıyor.</p>
+
+<h3>3.3 Navlun ve ağırlık çapraz referansları çözüldü</h3>
+<p>Navlun alanı 6 198 satırda sayı, ama
+2 445 satırda <code>See DN-1234 (ID#:5678)</code> biçiminde başka
+bir satıra referans veriyor — aynı sevkiyatın navlunu tek satıra yazılmış. Bu referanslar hedef
+satırdan çözüldü ve 2 340 satır daha sayısal hâle geldi.
+Geriye kalan 1 786 satır <em>yapısal olarak</em> eksik:
+1 442 satırda navlun
+mal bedeline dahil, 239 satırda
+ayrı faturalanmış. Bunlar sıfır yazılmadı; navlun analizinden çıkarıldı.</p>
+
+<h3>3.4 Takvim hataları işaretlendi</h3>
+<p>23 satırda tarihler tutarsız:
+19 satırda teslim ile vaat arasındaki fark 180 günü aşıyor
+(bir kısmı bir yıl <em>önce</em> teslim görünüyor — yıl yazım hatası),
+5 satırda teslim sipariş tarihinden önce. Bu satırlar
+veri setinden silinmedi ama gecikme ve süre metriklerinden çıkarıldı.</p>
+
+<h3>3.5 Sıfır fiyatlı satırlar fiyat analizinden çıkarıldı</h3>
+<p>18 satırda paket fiyatı, 103
+satırda birim fiyat sıfır; bunlar bağış veya bedelsiz kalem olarak değerlendirildi. Ayrıca
+126 satırda <code>Line Item Value</code> ile
+<code>Pack Price × Quantity</code> 1 dolardan fazla ayrışıyor; harcama ağırlıklarında raporlanan
+<code>Line Item Value</code> esas alındı.</p>
+</section>
+
+<hr class="ayrac">
+
+<section id="olcum">
+<h2>4 · Teslim tarihi gerçekten ölçülmüş mü?</h2>
+
+<p>Bu bölüm raporun geri kalanının ne kadar ciddiye alınabileceğini belirliyor, o yüzden
+metriklerden önce geliyor.</p>
+
+<p>Doğrudan sevkiyatların %86,5'inde teslim tarihi vaat
+edilen tarihe birebir eşit. Gerçek bir tedarik zincirinde malın tam olarak planlanan gün
+teslim edilme oranı bu kadar yüksek olmaz; gümrük, uçuş, kabul ve kayıt süreçleri birkaç günlük
+doğal bir dağılım yaratır. Aynı dosyadaki depo çıkışlı sevkiyatlarda oran 2010 sonrasında
+%6–22 arasında — gerçekçi bir dağılım. İki kanal aynı sistemde, aynı yıllarda, aynı ülkelere
+çalışıyor; aradaki bu fark lojistikle değil kayıt pratiğiyle açıklanır.</p>
+
+<figure><figcaption>Tam gününde teslim oranı: iki kanal, dokuz yıl</figcaption><svg class="grafik" viewBox="0 0 790 272" width="100%" role="img" aria-label="Tam gununde teslim orani, yil ve kanal bazinda" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="62" y1="220.0" x2="700" y2="220.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="223.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0%</text><line x1="62" y1="182.4" x2="700" y2="182.4" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="185.6" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">20%</text><line x1="62" y1="144.8" x2="700" y2="144.8" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="148.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">40%</text><line x1="62" y1="107.2" x2="700" y2="107.2" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="110.4" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">60%</text><line x1="62" y1="69.6" x2="700" y2="69.6" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="72.8" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">80%</text><line x1="62" y1="32.0" x2="700" y2="32.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="35.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">100%</text><rect x="71.2" y="32.0" width="21.7" height="188.0" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="82.1" y="27.0" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">100</text><rect x="94.9" y="220.0" width="21.7" height="0.1" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="105.7" y="215.0" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">0</text><text x="93.9" y="236.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2006</text><rect x="135.0" y="49.7" width="21.7" height="170.3" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="145.9" y="44.7" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">91</text><rect x="158.7" y="33.7" width="21.7" height="186.3" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="169.5" y="28.7" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">99</text><text x="157.7" y="236.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2007</text><rect x="198.8" y="90.5" width="21.7" height="129.5" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="209.7" y="85.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">69</text><rect x="222.5" y="39.3" width="21.7" height="180.7" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="233.3" y="34.3" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">96</text><text x="221.5" y="236.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2008</text><rect x="262.6" y="95.7" width="21.7" height="124.3" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="273.5" y="90.7" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">66</text><rect x="286.3" y="69.2" width="21.7" height="150.8" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="297.1" y="64.2" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">80</text><text x="285.3" y="236.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2009</text><rect x="326.4" y="57.4" width="21.7" height="162.6" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="337.3" y="52.4" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">86</text><rect x="350.1" y="208.5" width="21.7" height="11.5" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="360.9" y="203.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">6</text><text x="349.1" y="236.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2010</text><rect x="390.2" y="61.0" width="21.7" height="159.0" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="401.1" y="56.0" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">85</text><rect x="413.9" y="206.3" width="21.7" height="13.7" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="424.7" y="201.3" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">7</text><text x="412.9" y="236.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2011</text><rect x="454.0" y="43.8" width="21.7" height="176.2" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="464.9" y="38.8" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">94</text><rect x="477.7" y="191.2" width="21.7" height="28.8" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="488.5" y="186.2" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">15</text><text x="476.7" y="236.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2012</text><rect x="517.8" y="52.9" width="21.7" height="167.1" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="528.7" y="47.9" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">89</text><rect x="541.5" y="179.0" width="21.7" height="41.0" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="552.3" y="174.0" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">22</text><text x="540.5" y="236.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2013</text><rect x="581.6" y="38.0" width="21.7" height="182.0" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="592.5" y="33.0" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">97</text><rect x="605.3" y="202.1" width="21.7" height="17.9" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="616.1" y="197.1" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">10</text><text x="604.3" y="236.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2014</text><rect x="645.4" y="42.2" width="21.7" height="177.8" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="656.3" y="37.2" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">95</text><rect x="669.1" y="206.8" width="21.7" height="13.2" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="679.9" y="201.8" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">7</text><text x="668.1" y="236.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2015</text><text x="62.0" y="22.0" font-size="10.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">Teslim tarihi, vaat edilen tarihe birebir eşit olan satırların payı</text><rect x="62.0" y="249.0" width="11.0" height="11.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="78.0" y="258.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start">Doğrudan sevkiyat</text><rect x="232.0" y="249.0" width="11.0" height="11.0" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="248.0" y="258.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start">RDC sevkiyatı</text></svg><p class="not">Mor çubuklar doğrudan tedarikçi sevkiyatlarını, mavi çubuklar depo çıkışlarını gösteriyor. Depo kanalı 2010'da gerçekçi bir dağılıma geçerken doğrudan sevkiyatlarda oran yükselmeye devam ediyor. 2006 ve 2007 sütunları az sayıda satıra dayanıyor.</p></figure>
+
+<p>İki ek işaret aynı yöne bakıyor. Birincisi: teslim tarihi ile sistemin kayıt tarihi
+1 908 satırda farklı. Bu farkın olduğu satırlarda tam-gün oranı
+%43,7; farkın olmadığı satırlarda
+%65,2. Teslim ayrı bir gün kaydedilmişse tam-gün
+oranı belirgin biçimde düşüyor. İkincisi: teslim şekline göre tam-gün oranı
+%97,5 (CIP) ile
+%73,4 (DDP) arasında değişiyor. Teslim sorumluluğu
+tedarikçide olduğunda (DDP) gerçek bir varyans görünüyor; sorumluluk erken devredildiğinde
+(CIP, FCA) kayıt neredeyse her zaman plana eşit.</p>
+
+<div class="kutu u">
+<h3>Bunun rapora etkisi</h3>
+<ul>
+<li>Doğrudan sevkiyatlar için <strong>geç teslim oranı alt sınırdır</strong>. Gerçek oran
+%5,3'ten yüksek olabilir, düşük olamaz.</li>
+<li>Tedarikçiler arası <em>sıralama</em>, ölçüm eksikliği tüm tedarikçileri aynı yönde etkiliyorsa
+yine de bilgi taşır — ama tam-gün oranı tedarikçiden tedarikçiye
+%46 ile %100 arasında
+değiştiği için bu varsayım da güvenli değil. Skorda güvenilirlik boyutunun ağırlığı bu yüzden
+%35 ile sınırlı tutuldu.</li>
+<li><strong>Tedarik süresi ve fiyat metrikleri bu sorundan etkilenmiyor.</strong> Sipariş tarihi,
+birim fiyat ve miktar bağımsız kaynaklardan gelir. Raporun ağırlığı bu yüzden bu iki eksene
+kaydırıldı.</li>
+</ul>
+</div>
+</section>
+
+<hr class="ayrac">
+
+<section id="metrik">
+<h2>5 · Metrik sözlüğü ve formüller</h2>
+
+<p>Her metrik payı ve paydasıyla tanımlı. Son üç satır, brief'te istenen ama bu veri setinde
+hesaplanamayan metriklerdir: formülleri verildi, hangi alanın eksik olduğu yazıldı, sayı
+üretilmedi.</p>
+
+<div class="tablo"><table><thead><tr><th>Metrik</th><th>Formül</th><th>Tanım ve uyarı</th><th>Bu veride</th></tr></thead><tbody><tr><td>Geç teslim oranı</td><td><code>geç teslim edilen satır ÷ toplam satır</code></td><td>Teslim tarihi, vaat edilen tarihten <em>sonra</em> olan satırlar. Aynı gün teslim geç sayılmaz.</td><td>%5,27 (doğrudan)</td></tr><tr><td>Zamanında teslim (OTD)</td><td><code>1 − geç teslim oranı</code></td><td>Erken teslimler zamanında sayılır. Erken teslim depolama maliyeti yaratır ama hizmeti aksatmaz.</td><td>%94,73</td></tr><tr><td>Geç teslimin tutar payı</td><td><code>geç satırların tutarı ÷ toplam tutar</code></td><td>Satır sayısı yerine parayla ağırlıklı. Gecikmeler büyük siparişlerde yoğunlaşıyorsa bu oran daha yüksektir.</td><td>%10,42</td></tr><tr><td>Ortalama gecikme</td><td><code>Σ (teslim − vaat) ÷ satır sayısı</code></td><td>Negatif değer ortalamada erken teslim demektir. Tek başına yanıltıcıdır: büyük erkenler büyük geçleri gizler.</td><td>-2,9 gün</td></tr><tr><td>Tedarik süresi</td><td><code>teslim tarihi − PO gönderim tarihi</code></td><td>Siparişin verilmesinden malın elde olmasına kadar geçen gün. Yalnızca PO tarihi kayıtlı satırlarda hesaplanır.</td><td>medyan 92 gün</td></tr><tr><td>Tedarik süresi değişkenliği</td><td><code>σ(tedarik süresi)</code></td><td>Emniyet stoğunu belirleyen asıl ölçü. Ortalama süre uzun ama sabitse planlanabilir; kısa ama oynaksa planlanamaz.</td><td>σ = 79,2 gün</td></tr><tr><td>Fiyat değişimi</td><td><code>zincirleme endeks: Σ wᵢ · (fiyatᵢ,ₜ ÷ fiyatᵢ,ₜ₋₁)</code></td><td>Eşdeğer ürün bazında. Her yıl, bir önceki yılda da alınan ürünlerin tutar ağırlıklı medyan fiyat oranıyla zincirlenir; ürün karması değişiminden arındırır.</td><td>2006 = 100 → 76 (2015)</td></tr><tr><td>Fiyat primi</td><td><code>(tedarikçi birim fiyatı ÷ aynı ürün-yılın pazar medyanı) − 1</code></td><td>Tutar ağırlıklı. Yalnızca en az iki tedarikçiden alınan ürünlerde hesaplanabilir.</td><td>−%22 ile +%88 arası</td></tr><tr><td>Yoğunlaşma (HHI)</td><td><code>Σ (tedarikçi payı)²</code></td><td>Bir molekülde harcamanın tedarikçilere dağılımı. 1,0 = tek kaynak. 0,5 üstü yüksek yoğunlaşma sayılır.</td><td>30/47 molekülde ≥ 0,5</td></tr><tr><td><span class="yok">Kusur oranı</span></td><td><code>kusurlu birim ÷ teslim edilen birim</code></td><td><strong>Bu veri setinde hesaplanamaz.</strong> Kusur, ret veya kalite denetimi kaydı yok. Gereken alan: <code>Defective Units</code> / <code>QC Result</code>.</td><td>—</td></tr><tr><td><span class="yok">Sipariş karşılama oranı</span></td><td><code>teslim edilen miktar ÷ sipariş edilen miktar</code></td><td><strong>Bu veri setinde hesaplanamaz.</strong> Yalnızca teslim edilen miktar var; sipariş edilen miktar kaydedilmemiş. Gereken alan: <code>Ordered Quantity</code>.</td><td>—</td></tr><tr><td><span class="yok">İptal oranı</span></td><td><code>iptal edilen sipariş ÷ toplam sipariş</code></td><td><strong>Bu veri setinde hesaplanamaz.</strong> Dosya yalnızca teslim edilmiş satırları içeriyor; iptaller hiç kaydedilmemiş. Gereken alan: <code>Order Status</code>.</td><td>—</td></tr></tbody><caption>Metrik sözlüğü. Gri başlıklı satırlar bu veri setinde hesaplanamayan metriklerdir.</caption></table></div>
+
+<p class="not">Zamanında teslim tanımında erken teslimler zamanında sayılıyor. Bu, tedarikçi
+değerlendirmesinde standart bir seçimdir ama masum değildir: doğrudan sevkiyatların
+%7,9'u erken geliyor ve erken teslim depo maliyeti, raf ömrü riski ve
+nakit bağlama yaratır. Raporda erken teslim oranı ayrıca verilmektedir.</p>
+</section>
+
+<hr class="ayrac">
+
+<section id="teslimat">
+<h2>6 · Teslimat performansı ve zaman trendleri</h2>
+
+<p>Doğrudan sevkiyatlarda geç teslim oranı %5,27; tutarla ağırlıklandırıldığında
+%10,42. İkinci sayının birincinin iki katı olması önemli:
+<strong>gecikmeler büyük siparişlerde yoğunlaşıyor.</strong> Depo çıkışlı sevkiyatlarda aynı
+oranlar %17,16 ve %18,67.</p>
+
+<figure><figcaption>Geç teslim oranının yıllara göre seyri</figcaption><svg class="grafik" viewBox="0 0 790 268" width="100%" role="img" aria-label="Yillara gore gec teslim orani" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="62" y1="216.0" x2="726" y2="216.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="219.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0%</text><line x1="62" y1="169.5" x2="726" y2="169.5" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="172.7" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">10%</text><line x1="62" y1="123.0" x2="726" y2="123.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="126.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">20%</text><line x1="62" y1="76.5" x2="726" y2="76.5" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="79.7" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">30%</text><line x1="62" y1="30.0" x2="726" y2="30.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="33.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">40%</text><path d="M62.0,216.0 L135.8,183.3 L209.6,208.0 L283.3,205.3 L357.1,162.9 L430.9,163.6 L504.7,192.5 L578.4,180.5 L652.2,206.7 L726.0,201.6" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="62.0" cy="216.0" r="2.8" fill="var(--ch-a,#8b5cf6)"/><circle cx="135.8" cy="183.3" r="2.8" fill="var(--ch-a,#8b5cf6)"/><circle cx="209.6" cy="208.0" r="2.8" fill="var(--ch-a,#8b5cf6)"/><circle cx="283.3" cy="205.3" r="2.8" fill="var(--ch-a,#8b5cf6)"/><circle cx="357.1" cy="162.9" r="2.8" fill="var(--ch-a,#8b5cf6)"/><circle cx="430.9" cy="163.6" r="2.8" fill="var(--ch-a,#8b5cf6)"/><circle cx="504.7" cy="192.5" r="2.8" fill="var(--ch-a,#8b5cf6)"/><circle cx="578.4" cy="180.5" r="2.8" fill="var(--ch-a,#8b5cf6)"/><circle cx="652.2" cy="206.7" r="2.8" fill="var(--ch-a,#8b5cf6)"/><circle cx="726.0" cy="201.6" r="2.8" fill="var(--ch-a,#8b5cf6)"/><path d="M62.0,216.0 L135.8,211.7 L209.6,211.5 L283.3,193.2 L357.1,127.3 L430.9,42.8 L504.7,170.6 L578.4,89.1 L652.2,53.5 L726.0,90.7" fill="none" stroke="var(--ch-b,#22d3ee)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="62.0" cy="216.0" r="2.8" fill="var(--ch-b,#22d3ee)"/><circle cx="135.8" cy="211.7" r="2.8" fill="var(--ch-b,#22d3ee)"/><circle cx="209.6" cy="211.5" r="2.8" fill="var(--ch-b,#22d3ee)"/><circle cx="283.3" cy="193.2" r="2.8" fill="var(--ch-b,#22d3ee)"/><circle cx="357.1" cy="127.3" r="2.8" fill="var(--ch-b,#22d3ee)"/><circle cx="430.9" cy="42.8" r="2.8" fill="var(--ch-b,#22d3ee)"/><circle cx="504.7" cy="170.6" r="2.8" fill="var(--ch-b,#22d3ee)"/><circle cx="578.4" cy="89.1" r="2.8" fill="var(--ch-b,#22d3ee)"/><circle cx="652.2" cy="53.5" r="2.8" fill="var(--ch-b,#22d3ee)"/><circle cx="726.0" cy="90.7" r="2.8" fill="var(--ch-b,#22d3ee)"/><text x="62.0" y="232.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2006</text><text x="135.8" y="232.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2007</text><text x="209.6" y="232.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2008</text><text x="283.3" y="232.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2009</text><text x="357.1" y="232.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2010</text><text x="430.9" y="232.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2011</text><text x="504.7" y="232.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2012</text><text x="578.4" y="232.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2013</text><text x="652.2" y="232.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2014</text><text x="726.0" y="232.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2015</text><text x="62.0" y="21.0" font-size="10.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">Geç teslim oranı (vaat edilen tarihten sonra teslim edilen satırlar)</text><rect x="62.0" y="245.0" width="11.0" height="11.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="78.0" y="254.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start">Doğrudan sevkiyat</text><rect x="232.0" y="245.0" width="11.0" height="11.0" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="248.0" y="254.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start">RDC sevkiyatı</text></svg><p class="not">Doğrudan sevkiyatlarda oran dar bir bantta kalıyor. Depo kanalındaki sıçrama 2010'da ölçüm pratiğinin değişmesiyle aynı yıla denk geliyor; o tarihten önceki düşük değerler gerçek performans olarak okunmamalı.</p></figure>
+
+<figure><figcaption>Tedarikçi bazında geç teslim oranı</figcaption><svg class="grafik" viewBox="0 0 790 426.0" width="100%" role="img" aria-label="Satici bazinda gec teslim orani" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="150.0" y1="22" x2="150.0" y2="376.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="150.0" y="392.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%0</text><line x1="275.0" y1="22" x2="275.0" y2="376.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="275.0" y="392.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%4</text><line x1="400.0" y1="22" x2="400.0" y2="376.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="400.0" y="392.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%8</text><line x1="525.0" y1="22" x2="525.0" y2="376.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="525.0" y="392.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%12</text><line x1="650.0" y1="22" x2="650.0" y2="376.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="650.0" y="392.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%16</text><rect x="150.0" y="28.5" width="434.8" height="10.5" rx="2.5" fill="var(--ch-c,#f472b6)"/><text x="142.0" y="36.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Aurobindo</text><text x="590.8" y="36.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%13.9</text><text x="708.0" y="36.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=667</text><text x="778.0" y="36.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$91,4 mn</text><rect x="150.0" y="46.0" width="409.8" height="10.5" rx="2.5" fill="var(--ch-c,#f472b6)"/><text x="142.0" y="53.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Cipla</text><text x="565.8" y="53.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%13.1</text><text x="708.0" y="53.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=175</text><text x="778.0" y="53.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$39,7 mn</text><rect x="150.0" y="63.5" width="405.5" height="10.5" rx="2.5" fill="var(--ch-c,#f472b6)"/><text x="142.0" y="71.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Orgenics</text><text x="561.5" y="71.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%13.0</text><text x="708.0" y="71.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=754</text><text x="778.0" y="71.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$147,7 mn</text><rect x="150.0" y="81.0" width="152.2" height="10.5" rx="2.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="88.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Emcure</text><text x="308.2" y="88.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%4.9</text><text x="708.0" y="88.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=41</text><text x="778.0" y="88.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$5,8 mn</text><rect x="150.0" y="98.5" width="134.1" height="10.5" rx="2.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="106.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Strides</text><text x="290.1" y="106.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%4.3</text><text x="708.0" y="106.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=93</text><text x="778.0" y="106.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$22,5 mn</text><rect x="150.0" y="116.0" width="127.3" height="10.5" rx="2.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="123.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Standard Diag.</text><text x="283.3" y="123.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%4.1</text><text x="708.0" y="123.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=98</text><text x="778.0" y="123.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$8,9 mn</text><rect x="150.0" y="133.5" width="89.2" height="10.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="141.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Shanghai KHB</text><text x="245.2" y="141.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%2.9</text><text x="708.0" y="141.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=70</text><text x="778.0" y="141.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$7,3 mn</text><rect x="150.0" y="151.0" width="84.2" height="10.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="158.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">JSI R&T</text><text x="240.2" y="158.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%2.7</text><text x="708.0" y="158.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=37</text><text x="778.0" y="158.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$0,2 mn</text><rect x="150.0" y="168.5" width="76.1" height="10.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="176.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Aspen</text><text x="232.1" y="176.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%2.4</text><text x="708.0" y="176.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=41</text><text x="778.0" y="176.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$3,2 mn</text><rect x="150.0" y="186.0" width="55.8" height="10.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="193.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">OraSure</text><text x="211.8" y="193.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%1.8</text><text x="708.0" y="193.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=56</text><text x="778.0" y="193.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$1,6 mn</text><rect x="150.0" y="203.5" width="49.0" height="10.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="211.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">S. Buys</text><text x="205.0" y="211.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%1.6</text><text x="708.0" y="211.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=701</text><text x="778.0" y="211.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$9,8 mn</text><rect x="150.0" y="221.0" width="45.8" height="10.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="228.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">MSD</text><text x="201.8" y="228.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%1.5</text><text x="708.0" y="228.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=68</text><text x="778.0" y="228.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$8,8 mn</text><rect x="150.0" y="238.5" width="35.9" height="10.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="246.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">AbbVie</text><text x="191.9" y="246.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%1.1</text><text x="708.0" y="246.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=347</text><text x="778.0" y="246.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$29,4 mn</text><rect x="150.0" y="256.0" width="28.7" height="10.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="263.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Chembio</text><text x="184.7" y="263.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%0.9</text><text x="708.0" y="263.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=109</text><text x="778.0" y="263.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$8,5 mn</text><rect x="150.0" y="273.5" width="22.5" height="10.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="281.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Hetero</text><text x="178.5" y="281.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%0.7</text><text x="708.0" y="281.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=277</text><text x="778.0" y="281.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$42,9 mn</text><rect x="150.0" y="291.0" width="19.6" height="10.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="298.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Mylan</text><text x="175.6" y="298.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%0.6</text><text x="708.0" y="298.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=317</text><text x="778.0" y="298.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$72,2 mn</text><rect x="150.0" y="308.5" width="8.7" height="10.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="316.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Trinity Biotech</text><text x="164.7" y="316.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%0.3</text><text x="708.0" y="316.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=356</text><text x="778.0" y="316.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$20,8 mn</text><rect x="150.0" y="326.0" width="0.1" height="10.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="333.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">BMS</text><text x="156.0" y="333.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%0.0</text><text x="708.0" y="333.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=67</text><text x="778.0" y="333.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$2,0 mn</text><rect x="150.0" y="343.5" width="0.1" height="10.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="351.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Micro Labs</text><text x="156.0" y="351.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%0.0</text><text x="708.0" y="351.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=35</text><text x="778.0" y="351.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$1,5 mn</text><rect x="150.0" y="361.0" width="0.1" height="10.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="368.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Pharmacy Direct</text><text x="156.0" y="368.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%0.0</text><text x="708.0" y="368.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=324</text><text x="778.0" y="368.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$0,9 mn</text></svg><p class="not">En az 30 sipariş satırı olan 20 tedarikçi. Bu tedarikçiler satırların %95'ini ve harcamanın %97'sini kapsıyor; eşiğin altında kalan 52 tedarikçi tabloya alınmadı.</p></figure>
+
+<p>Üç tedarikçi açıkça ayrışıyor: Aurobindo Pharma,
+Cipla ve Orgenics
+%13 civarında geç teslim oranıyla diğerlerinin üç katından fazla. Üçü de yüksek hacimli ve
+yüksek harcamalı; yani bu oran küçük örneklem gürültüsü değil. Buna karşılık
+Bristol-Myers Squibb ve
+Micro Labs gibi isimlerde oran sıfıra yakın.</p>
+
+<div class="tablo"><table><thead><tr><th>Tedarikçi</th><th class="s">Satır</th><th class="s">Harcama</th><th class="s">Geç</th><th class="s">Erken</th><th class="s">Tam gün</th><th class="s">Süre (medyan)</th><th class="s">σ süre</th><th class="s">Kritik ürün</th></tr></thead><tbody><tr><td>Orgenics</td><td class="s">754</td><td class="s">147,7 mn $</td><td class="s">%13,0</td><td class="s">%8,5</td><td class="s">%78,5</td><td class="s">91 gün</td><td class="s">58 gün</td><td class="s">%88</td></tr><tr><td>Aurobindo Pharma</td><td class="s">667</td><td class="s">91,4 mn $</td><td class="s">%13,9</td><td class="s">%3,3</td><td class="s">%82,8</td><td class="s">123 gün</td><td class="s">71 gün</td><td class="s">%81</td></tr><tr><td>Mylan Laboratories</td><td class="s">317</td><td class="s">72,2 mn $</td><td class="s">%0,6</td><td class="s">%1,6</td><td class="s">%97,8</td><td class="s">127 gün</td><td class="s">54 gün</td><td class="s">%79</td></tr><tr><td>Hetero Labs</td><td class="s">277</td><td class="s">42,9 mn $</td><td class="s">%0,7</td><td class="s">%3,2</td><td class="s">%96,0</td><td class="s">128 gün</td><td class="s">49 gün</td><td class="s">%72</td></tr><tr><td>Cipla</td><td class="s">175</td><td class="s">39,7 mn $</td><td class="s">%13,1</td><td class="s">%3,4</td><td class="s">%83,4</td><td class="s">134 gün</td><td class="s">74 gün</td><td class="s">%97</td></tr><tr><td>AbbVie Logistics</td><td class="s">347</td><td class="s">29,4 mn $</td><td class="s">%1,1</td><td class="s">%0,6</td><td class="s">%98,3</td><td class="s">117 gün</td><td class="s">77 gün</td><td class="s">%96</td></tr><tr><td>Strides Arcolab</td><td class="s">93</td><td class="s">22,5 mn $</td><td class="s">%4,3</td><td class="s">%1,1</td><td class="s">%94,6</td><td class="s">116 gün</td><td class="s">60 gün</td><td class="s">%91</td></tr><tr><td>Trinity Biotech</td><td class="s">356</td><td class="s">20,8 mn $</td><td class="s">%0,3</td><td class="s">%0,6</td><td class="s">%99,2</td><td class="s">78 gün</td><td class="s">71 gün</td><td class="s">%80</td></tr><tr><td>S. Buys Wholesaler</td><td class="s">701</td><td class="s">9,8 mn $</td><td class="s">%1,6</td><td class="s">%32,2</td><td class="s">%66,2</td><td class="s">19 gün</td><td class="s">55 gün</td><td class="s">%28</td></tr><tr><td>Standard Diagnostics</td><td class="s">98</td><td class="s">8,9 mn $</td><td class="s">%4,1</td><td class="s">%6,1</td><td class="s">%89,8</td><td class="s">77 gün</td><td class="s">73 gün</td><td class="s">%97</td></tr><tr><td>Merck Sharp &amp; Dohme</td><td class="s">68</td><td class="s">8,8 mn $</td><td class="s">%1,5</td><td class="s">%1,5</td><td class="s">%97,1</td><td class="s">132 gün</td><td class="s">77 gün</td><td class="s">%90</td></tr><tr><td>Chembio Diagnostics</td><td class="s">109</td><td class="s">8,5 mn $</td><td class="s">%0,9</td><td class="s">%11,0</td><td class="s">%88,1</td><td class="s">76 gün</td><td class="s">75 gün</td><td class="s">%100</td></tr><tr><td>Shanghai Kehua (KHB)</td><td class="s">70</td><td class="s">7,3 mn $</td><td class="s">%2,9</td><td class="s">%11,4</td><td class="s">%85,7</td><td class="s">69 gün</td><td class="s">73 gün</td><td class="s">%100</td></tr><tr><td>Emcure Pharmaceuticals</td><td class="s">41</td><td class="s">5,8 mn $</td><td class="s">%4,9</td><td class="s">%0,0</td><td class="s">%95,1</td><td class="s">224 gün</td><td class="s">90 gün</td><td class="s">%98</td></tr><tr><td>Aspen Pharmacare</td><td class="s">41</td><td class="s">3,2 mn $</td><td class="s">%2,4</td><td class="s">%0,0</td><td class="s">%97,6</td><td class="s">68 gün</td><td class="s">47 gün</td><td class="s">%85</td></tr><tr><td>Bristol-Myers Squibb</td><td class="s">67</td><td class="s">2,0 mn $</td><td class="s">%0,0</td><td class="s">%0,0</td><td class="s">%100,0</td><td class="s">81 gün</td><td class="s">50 gün</td><td class="s">%82</td></tr><tr><td>OraSure</td><td class="s">56</td><td class="s">1,6 mn $</td><td class="s">%1,8</td><td class="s">%0,0</td><td class="s">%98,2</td><td class="s">58 gün</td><td class="s">92 gün</td><td class="s">%100</td></tr><tr><td>Micro Labs</td><td class="s">35</td><td class="s">1,5 mn $</td><td class="s">%0,0</td><td class="s">%0,0</td><td class="s">%100,0</td><td class="s">145 gün</td><td class="s">53 gün</td><td class="s">%71</td></tr><tr><td>Pharmacy Direct</td><td class="s">324</td><td class="s">0,9 mn $</td><td class="s">%0,0</td><td class="s">%0,0</td><td class="s">%100,0</td><td class="s">0 gün</td><td class="s">133 gün</td><td class="s">%17</td></tr><tr><td>JSI R&amp;T Institute</td><td class="s">37</td><td class="s">0,2 mn $</td><td class="s">%2,7</td><td class="s">%51,4</td><td class="s">%46,0</td><td class="s">14 gün</td><td class="s">44 gün</td><td class="s">%19</td></tr></tbody><caption>Harcamaya göre sıralı tedarikçi karnesi. Kritik ürün sütunu, satırların yüzde kaçının birinci basamak tedavi ürünü olduğunu gösterir.</caption></table></div>
+</section>
+
+<hr class="ayrac">
+
+<section id="sure">
+<h2>7 · Tedarik süresi ve değişkenliği</h2>
+
+<p>Sipariş–teslim süresi, PO tarihi kayıtlı 4 586 satırda hesaplanabiliyor.
+Medyan 92 gün, ortalama 105,7 gün,
+%95'lik dilim 270 gün. Yani her yirmi siparişten biri
+2,9 kat uzun sürüyor.</p>
+
+<figure><figcaption>Tedarikçi bazında sipariş → teslim süresi</figcaption><svg class="grafik" viewBox="0 0 790 432.0" width="100%" role="img" aria-label="Satici bazinda tedarik suresi ve degiskenligi" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="150.0" y1="24" x2="150.0" y2="380.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="150.0" y="396.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">0</text><line x1="258.0" y1="24" x2="258.0" y2="380.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="258.0" y="396.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">66</text><line x1="366.0" y1="24" x2="366.0" y2="380.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="366.0" y="396.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">132</text><line x1="474.0" y1="24" x2="474.0" y2="380.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="474.0" y="396.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">198</text><line x1="582.0" y1="24" x2="582.0" y2="380.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="582.0" y="396.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">264</text><line x1="690.0" y1="24" x2="690.0" y2="380.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="690.0" y="396.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">330</text><text x="420.0" y="412.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">gün</text><line x1="150.0" y1="38.8" x2="367.3" y2="38.8" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="150.0" cy="38.8" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="41.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Pharmacy Direct</text><text x="736.0" y="41.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 133</text><line x1="150.0" y1="56.2" x2="244.1" y2="56.2" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="172.9" cy="56.2" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="59.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">JSI R&T</text><text x="736.0" y="59.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 43</text><line x1="150.0" y1="73.8" x2="271.8" y2="73.8" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="181.1" cy="73.8" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="76.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">S. Buys</text><text x="736.0" y="76.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 55</text><line x1="150.0" y1="91.2" x2="394.8" y2="91.2" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="244.9" cy="91.2" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="94.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">OraSure</text><text x="736.0" y="94.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 92</text><line x1="184.0" y1="108.8" x2="338.6" y2="108.8" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="261.3" cy="108.8" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="111.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Aspen</text><text x="736.0" y="111.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 47</text><line x1="150.0" y1="126.2" x2="381.8" y2="126.2" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="262.9" cy="126.2" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="129.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Shanghai KHB</text><text x="736.0" y="129.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 73</text><line x1="152.2" y1="143.8" x2="396.6" y2="143.8" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="274.4" cy="143.8" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="146.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Chembio</text><text x="736.0" y="146.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 75</text><line x1="155.9" y1="161.2" x2="396.1" y2="161.2" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="276.0" cy="161.2" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="164.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Standard Diag.</text><text x="736.0" y="164.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 73</text><line x1="160.8" y1="178.8" x2="394.5" y2="178.8" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="277.6" cy="178.8" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="181.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Trinity Biotech</text><text x="736.0" y="181.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 71</text><line x1="200.5" y1="196.2" x2="364.6" y2="196.2" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="282.5" cy="196.2" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="199.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">BMS</text><text x="736.0" y="199.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 50</text><line x1="204.2" y1="213.8" x2="393.6" y2="213.8" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="298.9" cy="213.8" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="216.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Orgenics</text><text x="736.0" y="216.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 58</text><line x1="242.3" y1="231.2" x2="437.3" y2="231.2" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="339.8" cy="231.2" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="234.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Strides</text><text x="736.0" y="234.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 60</text><line x1="214.9" y1="248.8" x2="468.0" y2="248.8" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="341.5" cy="248.8" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="251.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">AbbVie</text><text x="736.0" y="251.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 77</text><line x1="234.5" y1="266.2" x2="468.0" y2="266.2" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="351.3" cy="266.2" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="269.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Aurobindo</text><text x="736.0" y="269.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 71</text><line x1="269.9" y1="283.8" x2="445.7" y2="283.8" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="357.8" cy="283.8" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="286.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Mylan</text><text x="736.0" y="286.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 54</text><line x1="279.6" y1="301.2" x2="439.4" y2="301.2" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="359.5" cy="301.2" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="304.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Hetero</text><text x="736.0" y="304.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 49</text><line x1="240.5" y1="318.8" x2="491.5" y2="318.8" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="366.0" cy="318.8" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="321.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">MSD</text><text x="736.0" y="321.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 77</text><line x1="247.1" y1="336.2" x2="489.8" y2="336.2" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="368.5" cy="336.2" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="339.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Cipla</text><text x="736.0" y="339.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 74</text><line x1="300.7" y1="353.8" x2="473.8" y2="353.8" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="387.3" cy="353.8" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="356.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Micro Labs</text><text x="736.0" y="356.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 53</text><line x1="368.9" y1="371.2" x2="664.2" y2="371.2" stroke="var(--ch-b,#22d3ee)" stroke-width="4" stroke-linecap="round" opacity="0.5"/><circle cx="516.5" cy="371.2" r="4" fill="var(--ch-a,#8b5cf6)"/><text x="142.0" y="374.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Emcure</text><text x="736.0" y="374.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">σ 90</text><text x="142.0" y="16.0" font-size="10.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">Sipariş → teslim süresi: nokta medyan, çubuk ±1 standart sapma</text></svg><p class="not">Nokta medyanı, çubuk ±1 standart sapmayı gösteriyor. Sıralama medyana göre. Kısa medyanlı tedarikçilerin bir kısmı yerel toptancı; uzun medyanlılar denizaşırı üreticiler.</p></figure>
+
+<p>Bu grafiğin asıl mesajı sıralama değil çubuk uzunlukları. JSI R&amp;T Institute
+σ = 43 gün ile en öngörülebilir
+tedarikçi; Pharmacy Direct σ =
+133 gün ile en oynak. Emniyet stoğu
+doğrudan bu sayıya bağlıdır: %95 hizmet düzeyi için gereken gün sayısı 1,645 × σ'dır.</p>
+
+<div class="tablo"><table><thead><tr><th>Tedarikçi</th><th class="s">Medyan süre</th><th class="s">σ</th><th class="s">Emniyet stoğu %90</th><th class="s">%95</th><th class="s">%98</th></tr></thead><tbody><tr><td>Pharmacy Direct</td><td class="s">0 gün</td><td class="s">133 gün</td><td class="s">170 gün</td><td class="s">218 gün</td><td class="s">273 gün</td></tr><tr><td>OraSure</td><td class="s">58 gün</td><td class="s">92 gün</td><td class="s">117 gün</td><td class="s">151 gün</td><td class="s">188 gün</td></tr><tr><td>Emcure Pharmaceuticals</td><td class="s">224 gün</td><td class="s">90 gün</td><td class="s">116 gün</td><td class="s">148 gün</td><td class="s">185 gün</td></tr><tr><td>AbbVie Logistics</td><td class="s">117 gün</td><td class="s">77 gün</td><td class="s">99 gün</td><td class="s">127 gün</td><td class="s">159 gün</td></tr><tr><td>Merck Sharp &amp; Dohme</td><td class="s">132 gün</td><td class="s">77 gün</td><td class="s">98 gün</td><td class="s">126 gün</td><td class="s">157 gün</td></tr><tr><td>Chembio Diagnostics</td><td class="s">76 gün</td><td class="s">75 gün</td><td class="s">96 gün</td><td class="s">123 gün</td><td class="s">153 gün</td></tr><tr><td>Cipla</td><td class="s">134 gün</td><td class="s">74 gün</td><td class="s">95 gün</td><td class="s">122 gün</td><td class="s">152 gün</td></tr><tr><td>Standard Diagnostics</td><td class="s">77 gün</td><td class="s">73 gün</td><td class="s">94 gün</td><td class="s">121 gün</td><td class="s">151 gün</td></tr><tr><td>Shanghai Kehua (KHB)</td><td class="s">69 gün</td><td class="s">73 gün</td><td class="s">93 gün</td><td class="s">120 gün</td><td class="s">149 gün</td></tr><tr><td>Aurobindo Pharma</td><td class="s">123 gün</td><td class="s">71 gün</td><td class="s">91 gün</td><td class="s">117 gün</td><td class="s">147 gün</td></tr><tr><td>Trinity Biotech</td><td class="s">78 gün</td><td class="s">71 gün</td><td class="s">92 gün</td><td class="s">117 gün</td><td class="s">147 gün</td></tr><tr><td>Strides Arcolab</td><td class="s">116 gün</td><td class="s">60 gün</td><td class="s">76 gün</td><td class="s">98 gün</td><td class="s">122 gün</td></tr><tr><td>Orgenics</td><td class="s">91 gün</td><td class="s">58 gün</td><td class="s">74 gün</td><td class="s">95 gün</td><td class="s">119 gün</td></tr><tr><td>S. Buys Wholesaler</td><td class="s">19 gün</td><td class="s">55 gün</td><td class="s">71 gün</td><td class="s">91 gün</td><td class="s">114 gün</td></tr><tr><td>Mylan Laboratories</td><td class="s">127 gün</td><td class="s">54 gün</td><td class="s">69 gün</td><td class="s">88 gün</td><td class="s">110 gün</td></tr><tr><td>Micro Labs</td><td class="s">145 gün</td><td class="s">53 gün</td><td class="s">68 gün</td><td class="s">87 gün</td><td class="s">109 gün</td></tr><tr><td>Bristol-Myers Squibb</td><td class="s">81 gün</td><td class="s">50 gün</td><td class="s">64 gün</td><td class="s">82 gün</td><td class="s">103 gün</td></tr><tr><td>Hetero Labs</td><td class="s">128 gün</td><td class="s">49 gün</td><td class="s">63 gün</td><td class="s">80 gün</td><td class="s">100 gün</td></tr><tr><td>Aspen Pharmacare</td><td class="s">68 gün</td><td class="s">47 gün</td><td class="s">61 gün</td><td class="s">78 gün</td><td class="s">97 gün</td></tr><tr><td>JSI R&amp;T Institute</td><td class="s">14 gün</td><td class="s">44 gün</td><td class="s">56 gün</td><td class="s">72 gün</td><td class="s">89 gün</td></tr></tbody><caption>Hizmet düzeyine göre gereken emniyet stoğu, gün cinsinden: z × σ(tedarik süresi). Talebin sabit olduğu varsayımıyla; talep oynaklığı eklenirse sayılar büyür.</caption></table></div>
+
+<p class="not">Bu tablo bir sipariş politikası değil, büyüklük mertebesi göstergesidir.
+Gerçek emniyet stoğu talep oynaklığını, raf ömrünü, depo kapasitesini ve ürünün kritikliğini de
+hesaba katmalıdır. Tablodaki gün sayıları yalnızca tedarik süresi belirsizliğinden doğan kısmı
+karşılar.</p>
+</section>
+
+<hr class="ayrac">
+
+<section id="kirilim">
+<h2>8 · Kategori, bölge ve hacim etkisi</h2>
+
+<h3>8.1 Hacim etkisi: küçük örneklem, mükemmel karne</h3>
+<p>Tedarikçileri ham oranla sıralamak sistematik olarak yanıltır. Doğrudan sevkiyatlarda
+39 tedarikçinin beş veya daha az satırı var ve
+<strong>hepsinin geç teslim oranı tam olarak %0</strong>. Bu bir başarı değil, ölçüm yokluğudur.
+Yüz satırdan fazla veri olan 10 tedarikçide oran
+%0 ile %13,9 arasında dağılıyor.</p>
+
+<figure><figcaption>Satıcı başına satır sayısı ile geç teslim oranının ilişkisi</figcaption><svg class="grafik" viewBox="0 0 790 250" width="100%" role="img" aria-label="Hacim etkisi: az satirli saticilarda oran oynakligi" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="62" y1="200.0" x2="700" y2="200.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="203.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0%</text><line x1="62" y1="158.5" x2="700" y2="158.5" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="161.7" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">4%</text><line x1="62" y1="117.0" x2="700" y2="117.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="120.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">8%</text><line x1="62" y1="75.5" x2="700" y2="75.5" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="78.7" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">12%</text><line x1="62" y1="34.0" x2="700" y2="34.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="37.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">16%</text><line x1="125.8" y1="200.0" x2="125.8" y2="200.0" stroke="var(--ch-b,#22d3ee)" stroke-width="7" stroke-linecap="round" opacity="0.45"/><circle cx="125.8" cy="200.0" r="4.5" fill="var(--ch-a,#8b5cf6)"/><text x="125.8" y="216.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">1-5 satır</text><text x="125.8" y="229.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">39 satıcı</text><text x="125.8" y="193.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%0.0</text><line x1="253.4" y1="84.8" x2="253.4" y2="200.0" stroke="var(--ch-b,#22d3ee)" stroke-width="7" stroke-linecap="round" opacity="0.45"/><circle cx="253.4" cy="169.9" r="4.5" fill="var(--ch-a,#8b5cf6)"/><text x="253.4" y="216.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">6-15 satır</text><text x="253.4" y="229.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">7 satıcı</text><text x="253.4" y="77.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%11.1</text><line x1="381.0" y1="51.6" x2="381.0" y2="200.0" stroke="var(--ch-b,#22d3ee)" stroke-width="7" stroke-linecap="round" opacity="0.45"/><circle cx="381.0" cy="166.8" r="4.5" fill="var(--ch-a,#8b5cf6)"/><text x="381.0" y="216.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">16-30 satır</text><text x="381.0" y="229.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">6 satıcı</text><text x="381.0" y="44.6" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%14.3</text><line x1="508.6" y1="149.2" x2="508.6" y2="200.0" stroke="var(--ch-b,#22d3ee)" stroke-width="7" stroke-linecap="round" opacity="0.45"/><circle cx="508.6" cy="174.1" r="4.5" fill="var(--ch-a,#8b5cf6)"/><text x="508.6" y="216.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">31-100 satır</text><text x="508.6" y="229.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">10 satıcı</text><text x="508.6" y="142.2" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%4.9</text><line x1="636.2" y1="55.8" x2="636.2" y2="200.0" stroke="var(--ch-b,#22d3ee)" stroke-width="7" stroke-linecap="round" opacity="0.45"/><circle cx="636.2" cy="153.3" r="4.5" fill="var(--ch-a,#8b5cf6)"/><text x="636.2" y="216.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">100+ satır</text><text x="636.2" y="229.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">10 satıcı</text><text x="636.2" y="48.8" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%13.9</text><text x="62.0" y="22.0" font-size="10.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">Satıcı başına satır sayısına göre geç teslim oranı: nokta ortalama, çubuk en düşük–en yüksek</text></svg><p class="not">Nokta grup ortalaması, çubuk gruptaki en düşük ve en yüksek tedarikçi oranı. Satır sayısı arttıkça oranlar sıfırdan uzaklaşıyor ve gerçek farklar görünür hâle geliyor.</p></figure>
+
+<p>Bu yüzden iki önlem alındı: tablolar en az 30 satırı olan
+tedarikçilerle sınırlandı ve bileşik skorda ham oran yerine
+<strong>küçültülmüş (shrunk) oran</strong> kullanıldı:
+<code>(geç + p₀ · k) ÷ (n + k)</code>, k = 30, p₀ = %5,42.
+Bu, az veriye sahip tedarikçiyi genel ortalamaya çeker; veri arttıkça etkisi kaybolur.</p>
+
+<h3>8.2 Ürün kategorisi</h3>
+<div class="tablo"><table><thead><tr><th>Kategori</th><th class="s">Satır</th><th class="s">Harcama</th><th class="s">Harcama payı</th><th class="s">Geç</th><th class="s">Süre (medyan)</th><th class="s">σ</th></tr></thead><tbody><tr><td>Adult</td><td class="s">2 389</td><td class="s">316,7 mn $</td><td class="s">%58,4</td><td class="s">%4,81</td><td class="s">105 gün</td><td class="s">84 gün</td></tr><tr><td>HIV test</td><td class="s">1 411</td><td class="s">202,3 mn $</td><td class="s">%37,3</td><td class="s">%7,51</td><td class="s">83 gün</td><td class="s">68 gün</td></tr><tr><td>Pediatric</td><td class="s">917</td><td class="s">21,6 mn $</td><td class="s">%4,0</td><td class="s">%3,27</td><td class="s">93 gün</td><td class="s">86 gün</td></tr><tr><td>ACT</td><td class="s">16</td><td class="s">0,7 mn $</td><td class="s">%0,1</td><td class="s">%0,00</td><td class="s">96 gün</td><td class="s">55 gün</td></tr><tr><td>HIV test - Ancillary</td><td class="s">137</td><td class="s">0,4 mn $</td><td class="s">%0,1</td><td class="s">%5,11</td><td class="s">103 gün</td><td class="s">66 gün</td></tr><tr><td>Malaria</td><td class="s">30</td><td class="s">0,4 mn $</td><td class="s">%0,1</td><td class="s">%0,00</td><td class="s">73 gün</td><td class="s">57 gün</td></tr></tbody><caption>Alt ürün sınıfına göre teslimat performansı.</caption></table></div>
+
+<p><strong>Kritiklik ile gecikme ters yönde çalışıyor.</strong> Birinci basamak tedavi ürünlerinde
+geç teslim oranı %6,89, birinci basamak olmayanlarda
+%0,84 — <strong>sekiz kattan fazla fark</strong>.
+Bu, operasyonel olarak en rahatsız edici bulgulardan biri: en kritik ürünler en çok geciken
+ürünler. Nedeni muhtemelen karmaşıklık (uzun tedarik zinciri, denizaşırı üretim, düzenleyici
+onaylar), ama sonuç değişmiyor — risk yanlış yerde birikiyor.</p>
+
+<h3>8.3 Sevk modu ve teslim şekli</h3>
+<div class="tablo"><table><thead><tr><th>Kırılım</th><th class="s">Satır</th><th class="s">Geç</th><th class="s">Ortalama gecikme</th><th class="s">Harcama payı</th></tr></thead><tbody><tr><td>Deniz yolu</td><td class="s">366</td><td class="s">%17,76</td><td class="s">6,2 gün</td><td class="s">%23,2</td></tr><tr><td>Hava yolu</td><td class="s">3 565</td><td class="s">%5,08</td><td class="s">-3,2 gün</td><td class="s">%74,5</td></tr><tr><td>Kara yolu</td><td class="s">904</td><td class="s">%1,22</td><td class="s">-5,0 gün</td><td class="s">%1,6</td></tr><tr><td>EXW (teslim şekli)</td><td class="s">2 778</td><td class="s">%4,97</td><td class="s">0,0 gün</td><td class="s">%67,5</td></tr><tr><td>DDP (teslim şekli)</td><td class="s">1 423</td><td class="s">%8,08</td><td class="s">-9,8 gün</td><td class="s">%20,3</td></tr><tr><td>CIP (teslim şekli)</td><td class="s">275</td><td class="s">%0,36</td><td class="s">-0,9 gün</td><td class="s">%6,1</td></tr><tr><td>FCA (teslim şekli)</td><td class="s">397</td><td class="s">%1,01</td><td class="s">0,3 gün</td><td class="s">%5,9</td></tr></tbody><caption>Sevk modu ve INCO teslim şekline göre performans. Deniz yolu, hava yolunun üç katından fazla geç teslim oranına sahip.</caption></table></div>
+
+<h3>8.4 Ülke</h3>
+<figure><figcaption>Harcaması en büyük 12 ülkede geç teslim oranı</figcaption><svg class="grafik" viewBox="0 0 790 296" width="100%" role="img" aria-label="Ulke bazinda gec teslim orani" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="120.0" y1="26" x2="120.0" y2="248.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="120.0" y="264.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%0</text><line x1="245.0" y1="26" x2="245.0" y2="248.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="245.0" y="264.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%6</text><line x1="370.0" y1="26" x2="370.0" y2="248.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="370.0" y="264.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%12</text><line x1="495.0" y1="26" x2="495.0" y2="248.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="495.0" y="264.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%18</text><line x1="620.0" y1="26" x2="620.0" y2="248.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="620.0" y="264.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%24</text><rect x="120.0" y="35.0" width="171.0" height="10.0" rx="2.5" fill="var(--ch-w,#fbbf24)"/><text x="112.0" y="42.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">South Africa</text><text x="297.0" y="42.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%8.2</text><text x="716.0" y="42.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$108,6 mn</text><text x="770.0" y="42.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=1388</text><rect x="120.0" y="53.0" width="436.9" height="10.0" rx="2.5" fill="var(--ch-c,#f472b6)"/><text x="112.0" y="60.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Nigeria</text><text x="562.9" y="60.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%21.0</text><text x="716.0" y="60.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$65,5 mn</text><text x="770.0" y="60.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=267</text><rect x="120.0" y="71.0" width="18.1" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="112.0" y="78.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Vietnam</text><text x="144.1" y="78.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%0.9</text><text x="716.0" y="78.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$56,9 mn</text><text x="770.0" y="78.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=687</text><rect x="120.0" y="89.0" width="43.5" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="112.0" y="96.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Rwanda</text><text x="169.5" y="96.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%2.1</text><text x="716.0" y="96.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$44,2 mn</text><text x="770.0" y="96.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=239</text><rect x="120.0" y="107.0" width="95.6" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="112.0" y="114.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Tanzania</text><text x="221.6" y="114.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%4.6</text><text x="716.0" y="114.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$43,9 mn</text><text x="770.0" y="114.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=218</text><rect x="120.0" y="125.0" width="190.6" height="10.0" rx="2.5" fill="var(--ch-w,#fbbf24)"/><text x="112.0" y="132.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Zambia</text><text x="316.6" y="132.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%9.2</text><text x="716.0" y="132.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$31,0 mn</text><text x="770.0" y="132.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=142</text><rect x="120.0" y="143.0" width="374.0" height="10.0" rx="2.5" fill="var(--ch-c,#f472b6)"/><text x="112.0" y="150.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Kenya</text><text x="500.0" y="150.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%17.9</text><text x="716.0" y="150.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$30,1 mn</text><text x="770.0" y="150.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=78</text><rect x="120.0" y="161.0" width="12.1" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="112.0" y="168.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Haiti</text><text x="138.1" y="168.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%0.6</text><text x="716.0" y="168.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$28,0 mn</text><text x="770.0" y="168.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=342</text><rect x="120.0" y="179.0" width="24.2" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="112.0" y="186.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Côte d'Ivoire</text><text x="150.2" y="186.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%1.2</text><text x="716.0" y="186.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$27,3 mn</text><text x="770.0" y="186.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=258</text><rect x="120.0" y="197.0" width="60.6" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="112.0" y="204.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Uganda</text><text x="186.6" y="204.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%2.9</text><text x="716.0" y="204.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$21,3 mn</text><text x="770.0" y="204.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=206</text><rect x="120.0" y="215.0" width="67.3" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="112.0" y="222.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Mozambique</text><text x="193.3" y="222.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%3.2</text><text x="716.0" y="222.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$20,9 mn</text><text x="770.0" y="222.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=124</text><rect x="120.0" y="233.0" width="56.9" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="112.0" y="240.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Zimbabwe</text><text x="182.9" y="240.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%2.7</text><text x="716.0" y="240.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$13,9 mn</text><text x="770.0" y="240.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=110</text><text x="112.0" y="18.0" font-size="10.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">Harcaması en büyük 12 ülkede geç teslim oranı (doğrudan sevkiyat)</text></svg><p class="not">Ülke farkları tedarikçi farklarından büyük. Bu, gecikmenin bir kısmının tedarikçide değil varış ülkesindeki gümrük, kabul ve kayıt süreçlerinde oluştuğunu gösteriyor.</p></figure>
+
+<p>Nijerya ve Kenya, harcaması benzer olan Vietnam ve Haiti'ye göre kat kat yüksek geç teslim
+oranına sahip. Bir tedarikçiyi yalnızca ham oranıyla değerlendirmek, aslında o tedarikçinin
+hangi ülkelere çalıştığını ölçmek anlamına gelebilir. Bileşik skorda ülke etkisi ayrıştırılmadı;
+bu, skorun bilinen bir zayıflığıdır ve sınırlamalarda tekrar belirtiliyor.</p>
+</section>
+
+<hr class="ayrac">
+
+<section id="fiyat">
+<h2>9 · Fiyat değişimi ve maliyet</h2>
+
+<p>Fiyat karşılaştırması ancak eşdeğer ürünler arasında anlamlıdır. Ürün karması dokuz yılda
+tamamen değiştiği için ham ortalama fiyat hiçbir şey söylemez. Bunun yerine zincirleme endeks
+kuruldu: her yıl, <em>bir önceki yılda da satın alınan</em> ürünlerin tutar ağırlıklı medyan
+fiyat oranı hesaplandı ve yıllar çarpılarak zincirlendi.</p>
+
+<figure><figcaption>Eşdeğer ürün bazında birim fiyat endeksi</figcaption><svg class="grafik" viewBox="0 0 790 262" width="100%" role="img" aria-label="Esdeger urun bazinda fiyat endeksi" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="62" y1="210.0" x2="726" y2="210.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="213.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0</text><line x1="62" y1="174.4" x2="726" y2="174.4" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="177.6" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">22</text><line x1="62" y1="138.8" x2="726" y2="138.8" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="142.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">44</text><line x1="62" y1="103.2" x2="726" y2="103.2" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="106.4" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">66</text><line x1="62" y1="67.6" x2="726" y2="67.6" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="70.8" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">88</text><line x1="62" y1="32.0" x2="726" y2="32.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="35.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">110</text><path d="M62.0,48.2 L135.8,65.2 L209.6,72.1 L283.3,72.0 L357.1,97.4 L430.9,102.6 L504.7,116.0 L578.4,112.9 L652.2,93.8 L726.0,87.5 L726.0,210 L62.0,210 Z" fill="var(--ch-a,#8b5cf6)" opacity="0.12"/><path d="M62.0,48.2 L135.8,65.2 L209.6,72.1 L283.3,72.0 L357.1,97.4 L430.9,102.6 L504.7,116.0 L578.4,112.9 L652.2,93.8 L726.0,87.5" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="62.0" cy="48.2" r="3" fill="var(--ch-a,#8b5cf6)"/><text x="62.0" y="39.2" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">100</text><text x="62.0" y="226.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2006</text><circle cx="135.8" cy="65.2" r="3" fill="var(--ch-a,#8b5cf6)"/><text x="135.8" y="56.2" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">90</text><text x="135.8" y="226.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2007</text><circle cx="209.6" cy="72.1" r="3" fill="var(--ch-a,#8b5cf6)"/><text x="209.6" y="63.1" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">85</text><text x="209.6" y="226.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2008</text><circle cx="283.3" cy="72.0" r="3" fill="var(--ch-a,#8b5cf6)"/><text x="283.3" y="63.0" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">85</text><text x="283.3" y="226.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2009</text><circle cx="357.1" cy="97.4" r="3" fill="var(--ch-a,#8b5cf6)"/><text x="357.1" y="88.4" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">70</text><text x="357.1" y="226.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2010</text><circle cx="430.9" cy="102.6" r="3" fill="var(--ch-a,#8b5cf6)"/><text x="430.9" y="93.6" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">66</text><text x="430.9" y="226.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2011</text><circle cx="504.7" cy="116.0" r="3" fill="var(--ch-a,#8b5cf6)"/><text x="504.7" y="107.0" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">58</text><text x="504.7" y="226.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2012</text><circle cx="578.4" cy="112.9" r="3" fill="var(--ch-a,#8b5cf6)"/><text x="578.4" y="103.9" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">60</text><text x="578.4" y="226.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2013</text><circle cx="652.2" cy="93.8" r="3" fill="var(--ch-a,#8b5cf6)"/><text x="652.2" y="84.8" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">72</text><text x="652.2" y="226.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2014</text><circle cx="726.0" cy="87.5" r="3" fill="var(--ch-a,#8b5cf6)"/><text x="726.0" y="78.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">76</text><text x="726.0" y="226.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2015</text><text x="62.0" y="22.0" font-size="10.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">Eşdeğer ürün bazında zincirleme birim fiyat endeksi (2006 = 100)</text><text x="62.0" y="246.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">Her yıl, bir önceki yılda da alınan ürünlerin tutar ağırlıklı medyan fiyat oranıyla zincirlenir.</text></svg><p class="not">Her nokta, bir önceki yılda da alınan ürünler üzerinden hesaplandı; zincirin her halkasında 21–60 ürün eşleşiyor. Endeks ürün karması değişiminden arındırılmıştır.</p></figure>
+
+<p>Birim fiyatlar 2006–2012 arasında <strong>%42
+düştü</strong> — jenerik antiretroviral üretiminin yaygınlaşmasıyla uyumlu bir seyir. Ardından
+2012–2015 arasında %30
+geri çıktı. 2014'teki tek yıllık
+%19,6 artış endeksin en büyük sıçraması.</p>
+
+<h3>9.1 Aynı ürün, farklı tedarikçi: fiyat dağılımı</h3>
+<p>Aynı ürünün aynı yıl içinde birden fazla tedarikçiden alındığı
+2 853 satır var (381 mn $, toplam harcamanın
+%70'i). Bu ürün-yıl kombinasyonlarında en
+pahalı tedarikçi ile en ucuz arasındaki fark <strong>medyanda
+%40</strong>.</p>
+
+<p>Her satır o ürün-yılın en düşük birim fiyatından alınmış olsaydı fark
+36,7 mn $ olurdu; kapsanan harcamanın
+%9,6'sı. <strong>Bu bir tasarruf hedefi değildir.</strong> En ucuz
+tedarikçinin kapasitesi, onayı, teslim süresi veya coğrafi erişimi yetmeyebilir; fiyat farkının bir
+kısmı teslim şeklinden (EXW ile DDP aynı fiyat değildir) ve aciliyetten gelir. Rakam, pazarlık
+alanının <em>üst sınırını</em> gösterir.</p>
+
+<div class="tablo"><table><thead><tr><th>Tedarikçi</th><th class="s">Fiyat primi</th><th class="s">Eşleşen satır</th><th class="s">Eşleşen harcama</th><th>Yorum</th></tr></thead><tbody><tr><td>Micro Labs</td><td class="s">%-22,5</td><td class="s">35</td><td class="s">1,5 mn $</td><td>pazar medyanının altında</td></tr><tr><td>Standard Diagnostics</td><td class="s">%-10,1</td><td class="s">1</td><td class="s">0,2 mn $</td><td>pazar medyanının altında</td></tr><tr><td>Hetero Labs</td><td class="s">%-9,8</td><td class="s">274</td><td class="s">42,9 mn $</td><td>pazar medyanının altında</td></tr><tr><td>Merck Sharp &amp; Dohme</td><td class="s">%-9,2</td><td class="s">24</td><td class="s">0,4 mn $</td><td>pazar medyanının altında</td></tr><tr><td>Mylan Laboratories</td><td class="s">%-6,0</td><td class="s">309</td><td class="s">71,6 mn $</td><td>pazar medyanının altında</td></tr><tr><td>Strides Arcolab</td><td class="s">%-5,4</td><td class="s">90</td><td class="s">22,1 mn $</td><td>pazar medyanının altında</td></tr><tr><td>Aspen Pharmacare</td><td class="s">%-2,5</td><td class="s">38</td><td class="s">3,1 mn $</td><td>pazar medyanına yakın</td></tr><tr><td>Aurobindo Pharma</td><td class="s">%-0,6</td><td class="s">564</td><td class="s">89,0 mn $</td><td>pazar medyanına yakın</td></tr><tr><td>Bristol-Myers Squibb</td><td class="s">%-0,0</td><td class="s">63</td><td class="s">1,7 mn $</td><td>pazar medyanına yakın</td></tr><tr><td>OraSure</td><td class="s">+%0,0</td><td class="s">—</td><td class="s">—</td><td>eşleşebilir ürünü yok, nötr alındı</td></tr><tr><td>Chembio Diagnostics</td><td class="s">+%0,0</td><td class="s">—</td><td class="s">—</td><td>eşleşebilir ürünü yok, nötr alındı</td></tr><tr><td>Trinity Biotech</td><td class="s">+%0,0</td><td class="s">—</td><td class="s">—</td><td>eşleşebilir ürünü yok, nötr alındı</td></tr><tr><td>Shanghai Kehua (KHB)</td><td class="s">+%0,0</td><td class="s">—</td><td class="s">—</td><td>eşleşebilir ürünü yok, nötr alındı</td></tr><tr><td>Cipla</td><td class="s">+%0,6</td><td class="s">156</td><td class="s">38,9 mn $</td><td>pazar medyanına yakın</td></tr><tr><td>Emcure Pharmaceuticals</td><td class="s">+%0,6</td><td class="s">32</td><td class="s">5,6 mn $</td><td>pazar medyanına yakın</td></tr><tr><td>Orgenics</td><td class="s">+%2,3</td><td class="s">505</td><td class="s">129,6 mn $</td><td>pazar medyanına yakın</td></tr><tr><td>AbbVie Logistics</td><td class="s">+%28,3</td><td class="s">263</td><td class="s">28,8 mn $</td><td>pazar medyanının üstünde</td></tr><tr><td>S. Buys Wholesaler</td><td class="s">+%43,2</td><td class="s">667</td><td class="s">9,7 mn $</td><td>pazar medyanının üstünde</td></tr><tr><td>JSI R&amp;T Institute</td><td class="s">+%47,5</td><td class="s">37</td><td class="s">0,2 mn $</td><td>pazar medyanının üstünde</td></tr><tr><td>Pharmacy Direct</td><td class="s">+%88,0</td><td class="s">316</td><td class="s">0,9 mn $</td><td>pazar medyanının üstünde</td></tr></tbody><caption>Aynı ürün-yıl içinde pazar medyanına göre tutar ağırlıklı fiyat primi. Yalnızca en az iki tedarikçiden alınan ürünler hesaba katıldı.</caption></table></div>
+</section>
+
+<hr class="ayrac">
+
+<section id="skor">
+<h2>10 · Bileşik tedarikçi skoru</h2>
+
+<p>Brief dört boyut istiyor: teslimat güvenilirliği, kalite, maliyet ve süre.
+<strong>Kalite boyutu bu veri setinde ölçülemiyor</strong>, bu yüzden skor üç boyut artı
+öngörülebilirlik üzerine kuruldu. Her boyut 20 tedarikçi içinde yüzdelik
+sıraya çevrildi (0 = en kötü, 100 = en iyi) ve ağırlıklandırıldı.</p>
+
+<div class="tablo"><table><thead><tr><th>Boyut</th><th>Ağırlık</th><th>Ham ölçü</th><th>Neden bu ölçü</th></tr></thead><tbody><tr><td>Güvenilirlik</td><td>%35</td><td>küçültülmüş geç teslim oranı (k=30)</td><td>Ölçüm güvenilirliği sorunu nedeniyle ağırlık bilinçli olarak sınırlı tutuldu.</td></tr><tr><td>Öngörülebilirlik</td><td>%25</td><td>σ(tedarik süresi), gün</td><td>Emniyet stoğunu doğrudan belirleyen ölçü. Bu veri setinde en güvenilir sinyal.</td></tr><tr><td>Maliyet</td><td>%25</td><td>pazar medyanına göre fiyat primi</td><td>Eşdeğer ürün karşılaştırması; mutlak fiyat yerine göreli konum.</td></tr><tr><td>Süre</td><td>%15</td><td>medyan tedarik süresi, gün</td><td>Kısa süre nakit döngüsünü ve stok ihtiyacını azaltır; en düşük ağırlık.</td></tr><tr><td><span class="yok">Kalite</span></td><td>—</td><td><span class="yok">ölçülemedi</span></td><td><strong>Kusur kaydı veri setinde yok.</strong> Skorun en büyük eksiği budur.</td></tr></tbody><caption>Bileşik skorun bileşenleri ve ağırlıkları.</caption></table></div>
+
+<figure><figcaption>Bileşik skor ve bileşenlerinin katkısı</figcaption><svg class="grafik" viewBox="0 0 790 440.0" width="100%" role="img" aria-label="Bilesik tedarikci skoru ve bilesenleri" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="150.0" y1="28" x2="150.0" y2="384.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="150.0" y="400.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">0</text><line x1="275.0" y1="28" x2="275.0" y2="384.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="275.0" y="400.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">25</text><line x1="400.0" y1="28" x2="400.0" y2="384.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="400.0" y="400.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">50</text><line x1="525.0" y1="28" x2="525.0" y2="384.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="525.0" y="400.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">75</text><line x1="650.0" y1="28" x2="650.0" y2="384.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="650.0" y="400.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">100</text><rect x="150.0" y="36.5" width="148.7" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="298.8" y="36.5" width="112.5" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="411.2" y="36.5" width="112.5" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="523.8" y="36.5" width="18.8" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="44.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Hetero</text><text x="549.5" y="44.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">78.5</text><rect x="150.0" y="54.0" width="157.5" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="307.5" y="54.0" width="93.8" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="401.2" y="54.0" width="100.0" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="501.2" y="54.0" width="22.5" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="61.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Mylan</text><text x="530.8" y="61.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">74.8</text><rect x="150.0" y="71.5" width="131.2" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="281.2" y="71.5" width="106.2" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="387.5" y="71.5" width="75.0" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="462.5" y="71.5" width="41.2" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="79.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">BMS</text><text x="510.8" y="79.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">70.8</text><rect x="150.0" y="89.0" width="105.0" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="255.0" y="89.0" width="100.0" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="355.0" y="89.0" width="125.0" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="480.0" y="89.0" width="7.5" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="96.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Micro Labs</text><text x="494.5" y="96.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">67.5</text><rect x="150.0" y="106.5" width="70.0" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="220.0" y="106.5" width="118.8" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="338.8" y="106.5" width="87.5" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="426.2" y="106.5" width="60.0" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="114.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Aspen</text><text x="493.2" y="114.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">67.2</text><rect x="150.0" y="124.0" width="166.2" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="316.2" y="124.0" width="62.5" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="378.8" y="124.0" width="59.4" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="438.1" y="124.0" width="45.0" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="131.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Trinity Biotech</text><text x="490.1" y="131.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">66.6</text><rect x="150.0" y="141.5" width="122.5" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="272.5" y="141.5" width="87.5" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="360.0" y="141.5" width="18.8" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="378.8" y="141.5" width="67.5" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="149.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">S. Buys</text><text x="453.2" y="149.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">59.2</text><rect x="150.0" y="159.0" width="52.5" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="202.5" y="159.0" width="50.0" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="252.5" y="159.0" width="118.8" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="371.2" y="159.0" width="48.8" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="166.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Standard Diag.</text><text x="427.0" y="166.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">54.0</text><rect x="150.0" y="176.5" width="61.2" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="211.2" y="176.5" width="125.0" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="336.2" y="176.5" width="12.5" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="348.8" y="176.5" width="71.2" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="184.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">JSI R&T</text><text x="427.0" y="184.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">54.0</text><rect x="150.0" y="194.0" width="113.8" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="263.8" y="194.0" width="37.5" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="301.2" y="194.0" width="59.4" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="360.6" y="194.0" width="52.5" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="201.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Chembio</text><text x="420.1" y="201.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">52.6</text><rect x="150.0" y="211.5" width="175.0" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="325.0" y="211.5" width="6.2" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="331.2" y="211.5" width="6.2" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="337.5" y="211.5" width="75.0" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="219.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Pharmacy Direct</text><text x="419.5" y="219.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">52.5</text><rect x="150.0" y="229.0" width="78.7" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="228.8" y="229.0" width="56.2" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="285.0" y="229.0" width="59.4" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="344.4" y="229.0" width="56.2" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="236.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Shanghai KHB</text><text x="407.6" y="236.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">50.1</text><rect x="150.0" y="246.5" width="96.2" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="246.2" y="246.5" width="31.2" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="277.5" y="246.5" width="106.2" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="383.8" y="246.5" width="15.0" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="254.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">MSD</text><text x="405.8" y="254.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">49.8</text><rect x="150.0" y="264.0" width="43.8" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="193.8" y="264.0" width="75.0" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="268.8" y="264.0" width="93.8" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="362.5" y="264.0" width="33.8" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="271.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Strides</text><text x="403.2" y="271.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">49.2</text><rect x="150.0" y="281.5" width="87.5" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="237.5" y="281.5" width="12.5" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="250.0" y="281.5" width="59.4" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="309.4" y="281.5" width="63.8" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="289.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">OraSure</text><text x="380.1" y="289.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">44.6</text><rect x="150.0" y="299.0" width="140.0" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="290.0" y="299.0" width="25.0" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="315.0" y="299.0" width="25.0" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="340.0" y="299.0" width="30.0" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="306.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">AbbVie</text><text x="377.0" y="306.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">44.0</text><rect x="150.0" y="316.5" width="8.8" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="158.8" y="316.5" width="68.8" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="227.5" y="316.5" width="81.2" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="308.8" y="316.5" width="26.2" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="324.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Aurobindo</text><text x="342.0" y="324.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">37.0</text><rect x="150.0" y="334.0" width="17.5" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="167.5" y="334.0" width="81.2" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="248.8" y="334.0" width="31.2" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="280.0" y="334.0" width="37.5" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="341.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Orgenics</text><text x="324.5" y="341.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">33.5</text><rect x="150.0" y="351.5" width="26.2" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="176.2" y="351.5" width="43.8" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="220.0" y="351.5" width="43.8" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="263.8" y="351.5" width="11.2" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="359.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Cipla</text><text x="282.0" y="359.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">25.0</text><rect x="150.0" y="369.0" width="35.0" height="10.5" rx="1.5" fill="var(--ch-a,#8b5cf6)"/><rect x="185.0" y="369.0" width="18.8" height="10.5" rx="1.5" fill="var(--ch-b,#22d3ee)"/><rect x="203.8" y="369.0" width="37.5" height="10.5" rx="1.5" fill="var(--ch-g,#34d399)"/><rect x="241.2" y="369.0" width="3.8" height="10.5" rx="1.5" fill="var(--ch-w,#fbbf24)"/><text x="142.0" y="376.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Emcure</text><text x="252.0" y="376.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">19.0</text><text x="142.0" y="18.0" font-size="10.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">Bileşik skor ve bileşenlerinin katkısı (0–100)</text><rect x="142.0" y="413.0" width="11.0" height="11.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="158.0" y="422.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start">Güvenilirlik ·35%</text><rect x="267.0" y="413.0" width="11.0" height="11.0" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="283.0" y="422.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start">Öngörülebilirlik ·25%</text><rect x="392.0" y="413.0" width="11.0" height="11.0" rx="2.5" fill="var(--ch-g,#34d399)"/><text x="408.0" y="422.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start">Maliyet ·25%</text><rect x="517.0" y="413.0" width="11.0" height="11.0" rx="2.5" fill="var(--ch-w,#fbbf24)"/><text x="533.0" y="422.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start">Süre ·15%</text></svg><p class="not">Her çubuğun bölümleri, o boyutun ağırlıkla çarpılmış katkısını gösteriyor. Toplam uzunluk bileşik skordur.</p></figure>
+
+<h3>10.1 Duyarlılık: ağırlıklar değişince sıralama ne kadar değişiyor?</h3>
+<p>Bileşik skorlar, ağırlıkları seçen kişinin tercihlerini gizleyerek nesnel görünür. Bunu test
+etmek için ağırlıklar 2 000 kez rastgele yeniden çekildi
+(Dirichlet dağılımı) ve her çekilişte sıralama yeniden hesaplandı.</p>
+
+<figure><figcaption>Rastgele ağırlıklarda her tedarikçinin sıra aralığı</figcaption><svg class="grafik" viewBox="0 0 790 446.0" width="100%" role="img" aria-label="Agirlik duyarliligi: sira araligi" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="150.0" y1="28" x2="150.0" y2="384.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="150.0" y="400.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">1</text><line x1="261.6" y1="28" x2="261.6" y2="384.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="261.6" y="400.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">5</text><line x1="401.1" y1="28" x2="401.1" y2="384.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="401.1" y="400.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">10</text><line x1="540.5" y1="28" x2="540.5" y2="384.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="540.5" y="400.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">15</text><line x1="680.0" y1="28" x2="680.0" y2="384.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="680.0" y="400.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">20</text><text x="415.0" y="416.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">sıra (1 = en iyi)</text><line x1="150.0" y1="42.8" x2="540.5" y2="42.8" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="177.9" cy="42.8" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="150.0" cy="42.8" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="45.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Hetero</text><line x1="150.0" y1="60.2" x2="512.6" y2="60.2" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="233.7" cy="60.2" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="177.9" cy="60.2" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="63.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Mylan</text><line x1="150.0" y1="77.8" x2="401.1" y2="77.8" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="233.7" cy="77.8" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="205.8" cy="77.8" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="80.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">BMS</text><line x1="150.0" y1="95.2" x2="624.2" y2="95.2" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="317.4" cy="95.2" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="233.7" cy="95.2" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="98.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Micro Labs</text><line x1="150.0" y1="112.8" x2="484.7" y2="112.8" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="205.8" cy="112.8" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="261.6" cy="112.8" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="115.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Aspen</text><line x1="150.0" y1="130.2" x2="484.7" y2="130.2" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="317.4" cy="130.2" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="289.5" cy="130.2" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="133.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Trinity Biotech</text><line x1="150.0" y1="147.8" x2="596.3" y2="147.8" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="317.4" cy="147.8" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="317.4" cy="147.8" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="150.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">S. Buys</text><line x1="150.0" y1="165.2" x2="568.4" y2="165.2" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="373.2" cy="165.2" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="345.3" cy="165.2" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="168.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Standard Diag.</text><line x1="150.0" y1="182.8" x2="652.1" y2="182.8" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="345.3" cy="182.8" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="373.2" cy="182.8" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="185.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">JSI R&T</text><line x1="261.6" y1="200.2" x2="540.5" y2="200.2" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="401.1" cy="200.2" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="401.1" cy="200.2" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="203.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Chembio</text><line x1="150.0" y1="217.8" x2="680.0" y2="217.8" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="401.1" cy="217.8" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="428.9" cy="217.8" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="220.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Pharmacy Direct</text><line x1="233.7" y1="235.2" x2="540.5" y2="235.2" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="428.9" cy="235.2" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="456.8" cy="235.2" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="238.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Shanghai KHB</text><line x1="233.7" y1="252.8" x2="652.1" y2="252.8" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="540.5" cy="252.8" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="484.7" cy="252.8" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="255.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">MSD</text><line x1="289.5" y1="270.2" x2="568.4" y2="270.2" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="456.8" cy="270.2" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="512.6" cy="270.2" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="273.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Strides</text><line x1="205.8" y1="287.8" x2="652.1" y2="287.8" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="484.7" cy="287.8" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="540.5" cy="287.8" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="290.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">OraSure</text><line x1="289.5" y1="305.2" x2="652.1" y2="305.2" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="568.4" cy="305.2" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="568.4" cy="305.2" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="308.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">AbbVie</text><line x1="345.3" y1="322.8" x2="680.0" y2="322.8" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="568.4" cy="322.8" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="596.3" cy="322.8" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="325.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Aurobindo</text><line x1="345.3" y1="340.2" x2="680.0" y2="340.2" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="596.3" cy="340.2" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="624.2" cy="340.2" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="343.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Orgenics</text><line x1="512.6" y1="357.8" x2="680.0" y2="357.8" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="652.1" cy="357.8" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="652.1" cy="357.8" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="360.8" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Cipla</text><line x1="540.5" y1="375.2" x2="680.0" y2="375.2" stroke="var(--ch-b,#22d3ee)" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="680.0" cy="375.2" r="3.2" fill="var(--ch-b,#22d3ee)"/><circle cx="680.0" cy="375.2" r="4" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2"/><text x="142.0" y="378.2" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Emcure</text><text x="142.0" y="18.0" font-size="10.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">2000 rastgele ağırlık setinde sıranın gezdiği aralık</text><rect x="142.0" y="423.0" width="11.0" height="11.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="158.0" y="432.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start">Temel ağırlıkla sıra</text><rect x="342.0" y="423.0" width="11.0" height="11.0" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="358.0" y="432.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start">Rastgele ağırlıklarda medyan</text></svg><p class="not">Çubuk, 2 000 denemede tedarikçinin gezdiği en iyi ve en kötü sırayı; dolu nokta medyan sırayı; halka ise temel ağırlıklarla bulunan sırayı gösteriyor.</p></figure>
+
+<p><strong>Hiçbir tedarikçinin sırası sabit kalmadı</strong> ve
+19 tedarikçinin sırası 5 basamaktan fazla oynadı;
+sıra aralığının medyanı 12,5 basamak. Buna
+karşılık uçlar dayanıklı:</p>
+
+<div class="tablo"><table><thead><tr><th>Tedarikçi</th><th class="s">Temel sıra</th><th class="s">Medyan sıra</th><th class="s">En iyi–en kötü</th><th class="s">İlk 5'te kalma</th><th class="s">Son 5'te kalma</th></tr></thead><tbody><tr><td>Hetero Labs</td><td class="s">1</td><td class="s">2</td><td class="s">1 – 15</td><td class="s">%80,9</td><td class="s">%0,0</td></tr><tr><td>Mylan Laboratories</td><td class="s">2</td><td class="s">4</td><td class="s">1 – 14</td><td class="s">%67,0</td><td class="s">%0,0</td></tr><tr><td>Bristol-Myers Squibb</td><td class="s">3</td><td class="s">4</td><td class="s">1 – 10</td><td class="s">%82,2</td><td class="s">%0,0</td></tr><tr><td>Micro Labs</td><td class="s">4</td><td class="s">7</td><td class="s">1 – 18</td><td class="s">%39,9</td><td class="s">%4,0</td></tr><tr><td>Aspen Pharmacare</td><td class="s">5</td><td class="s">3</td><td class="s">1 – 13</td><td class="s">%79,5</td><td class="s">%0,0</td></tr><tr><td>Trinity Biotech</td><td class="s">6</td><td class="s">7</td><td class="s">1 – 13</td><td class="s">%31,6</td><td class="s">%0,0</td></tr><tr><td>S. Buys Wholesaler</td><td class="s">7</td><td class="s">7</td><td class="s">1 – 17</td><td class="s">%34,1</td><td class="s">%0,1</td></tr><tr><td>Standard Diagnostics</td><td class="s">8</td><td class="s">9</td><td class="s">1 – 16</td><td class="s">%19,1</td><td class="s">%0,1</td></tr><tr><td>JSI R&amp;T Institute</td><td class="s">9</td><td class="s">8</td><td class="s">1 – 19</td><td class="s">%35,1</td><td class="s">%6,9</td></tr><tr><td>Chembio Diagnostics</td><td class="s">10</td><td class="s">10</td><td class="s">5 – 15</td><td class="s">%0,1</td><td class="s">%0,0</td></tr><tr><td>Pharmacy Direct</td><td class="s">11</td><td class="s">10</td><td class="s">1 – 20</td><td class="s">%24,1</td><td class="s">%25,8</td></tr><tr><td>Shanghai Kehua (KHB)</td><td class="s">12</td><td class="s">11</td><td class="s">4 – 15</td><td class="s">%0,8</td><td class="s">%0,0</td></tr><tr><td>Merck Sharp &amp; Dohme</td><td class="s">13</td><td class="s">15</td><td class="s">4 – 19</td><td class="s">%0,7</td><td class="s">%33,5</td></tr><tr><td>Strides Arcolab</td><td class="s">14</td><td class="s">12</td><td class="s">6 – 16</td><td class="s">%0,0</td><td class="s">%10,1</td></tr><tr><td>OraSure</td><td class="s">15</td><td class="s">13</td><td class="s">3 – 19</td><td class="s">%5,1</td><td class="s">%21,7</td></tr><tr><td>AbbVie Logistics</td><td class="s">16</td><td class="s">16</td><td class="s">6 – 19</td><td class="s">%0,0</td><td class="s">%63,8</td></tr><tr><td>Aurobindo Pharma</td><td class="s">17</td><td class="s">16</td><td class="s">8 – 20</td><td class="s">%0,0</td><td class="s">%63,9</td></tr><tr><td>Orgenics</td><td class="s">18</td><td class="s">17</td><td class="s">8 – 20</td><td class="s">%0,0</td><td class="s">%70,8</td></tr><tr><td>Cipla</td><td class="s">19</td><td class="s">19</td><td class="s">14 – 20</td><td class="s">%0,0</td><td class="s">%99,6</td></tr><tr><td>Emcure Pharmaceuticals</td><td class="s">20</td><td class="s">20</td><td class="s">15 – 20</td><td class="s">%0,0</td><td class="s">%100,0</td></tr></tbody><caption>2 000 rastgele ağırlık setinde sıra dağılımı.</caption></table></div>
+
+<div class="kutu u">
+<h3>Bileşik skoru nasıl okumalı</h3>
+<p>Bu skor bir <strong>tartışma başlatıcıdır, karar değil</strong>. Üç şeyi söyler ve üçüyle
+sınırlıdır: (1) Hetero Labs ve
+Mylan Laboratories gibi tedarikçiler ağırlık seçiminden bağımsız olarak
+üstte; (2) Emcure Pharmaceuticals ve
+Cipla ağırlık ne olursa olsun altta — bu iki uç
+güvenilir; (3) ortadaki on tedarikçinin sırası ağırlık seçiminin eseridir ve bir sıralama olarak
+kullanılmamalıdır. Üstelik skorda kalite boyutu hiç yok; kusurlu teslimat yapan bir tedarikçi bu
+tabloda birinci çıkabilir.</p>
+</div>
+</section>
+
+<hr class="ayrac">
+
+<section id="risk">
+<h2>11 · Tedarik riski: etki × olasılık</h2>
+
+<p>Performans skoru geçmişi ölçer; risk matrisi geleceğe bakar. İki eksen ayrı kuruldu:</p>
+
+<div class="tablo"><table><thead><tr><th>Eksen</th><th>Bileşen</th><th>Ağırlık</th><th>Gerekçe</th></tr></thead><tbody><tr><td><strong>Etki</strong></td><td>Yıllık harcama (log)</td><td>%40</td><td>Kesinti olursa ne kadar para ve hacim etkilenir.</td></tr><tr><td></td><td>Kritik ürün payı</td><td>%25</td><td>Birinci basamak tedavi ürünleri ikame edilemez; kesinti doğrudan hastaya yansır.</td></tr><tr><td></td><td>Baskın olduğu moleküllerdeki harcama</td><td>%20</td><td>Tedarikçi bir molekülde %60'tan fazla paya sahipse ikame zordur.</td></tr><tr><td></td><td>Hizmet verdiği ülke sayısı</td><td>%15</td><td>Yaygınlık, kesintinin coğrafi yayılımını belirler.</td></tr><tr><td><strong>Olasılık</strong></td><td>Küçültülmüş geç teslim oranı</td><td>%45</td><td>Geçmiş davranışın en doğrudan göstergesi.</td></tr><tr><td></td><td>Tedarik süresi standart sapması</td><td>%35</td><td>Öngörülemezlik, planlamanın başarısız olma olasılığıdır.</td></tr><tr><td></td><td>Son 3 yılda kötüleşme</td><td>%20</td><td>2013–2015 ile öncesi arasındaki geç teslim oranı farkı.</td></tr></tbody><caption>Risk matrisi eksenlerinin bileşenleri. Risk = etki × olasılık ÷ 100.</caption></table></div>
+
+<figure><figcaption>Tedarikçi risk matrisi</figcaption><svg class="grafik" viewBox="0 0 790 450" width="100%" role="img" aria-label="Tedarikci risk matrisi: etki ve olasilik" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="70.0" y1="32" x2="70.0" y2="390" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><line x1="70" y1="390.0" x2="700" y2="390.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="70.0" y="406.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">0</text><text x="63.0" y="393.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0</text><line x1="196.0" y1="32" x2="196.0" y2="390" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><line x1="70" y1="318.4" x2="700" y2="318.4" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="196.0" y="406.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">20</text><text x="63.0" y="321.6" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">20</text><line x1="322.0" y1="32" x2="322.0" y2="390" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><line x1="70" y1="246.8" x2="700" y2="246.8" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="322.0" y="406.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">40</text><text x="63.0" y="250.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">40</text><line x1="448.0" y1="32" x2="448.0" y2="390" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><line x1="70" y1="175.2" x2="700" y2="175.2" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="448.0" y="406.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">60</text><text x="63.0" y="178.4" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">60</text><line x1="574.0" y1="32" x2="574.0" y2="390" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><line x1="70" y1="103.6" x2="700" y2="103.6" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="574.0" y="406.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">80</text><text x="63.0" y="106.8" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">80</text><line x1="700.0" y1="32" x2="700.0" y2="390" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><line x1="70" y1="32.0" x2="700" y2="32.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="700.0" y="406.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">100</text><text x="63.0" y="35.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">100</text><path d="M70,390 L700,32 " fill="none" stroke="var(--ch-grid,#2a2738)" stroke-width="1" stroke-dasharray="4 4"/><circle cx="681.7" cy="147.6" r="23.0" fill="var(--ch-c,#f472b6)" opacity="0.55" stroke="var(--ch-c,#f472b6)" stroke-width="1.5"/><text x="681.7" y="118.6" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">Orgenics</text><circle cx="602.4" cy="173.4" r="19.2" fill="var(--ch-w,#fbbf24)" opacity="0.55" stroke="var(--ch-w,#fbbf24)" stroke-width="1.5"/><text x="602.4" y="148.3" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">Aurobindo</text><circle cx="574.6" cy="205.3" r="14.3" fill="var(--ch-w,#fbbf24)" opacity="0.55" stroke="var(--ch-w,#fbbf24)" stroke-width="1.5"/><text x="574.6" y="184.9" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">Cipla</text><circle cx="482.0" cy="250.4" r="9.0" fill="var(--ch-b,#22d3ee)" opacity="0.55" stroke="var(--ch-b,#22d3ee)" stroke-width="1.5"/><text x="482.0" y="235.4" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">Shanghai KHB</text><circle cx="511.0" cy="262.2" r="12.0" fill="var(--ch-b,#22d3ee)" opacity="0.55" stroke="var(--ch-b,#22d3ee)" stroke-width="1.5"/><text x="511.0" y="222.2" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">Strides</text><circle cx="468.2" cy="254.7" r="8.6" fill="var(--ch-b,#22d3ee)" opacity="0.55" stroke="var(--ch-b,#22d3ee)" stroke-width="1.5"/><text x="468.2" y="207.1" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">Emcure</text><circle cx="507.9" cy="267.6" r="9.4" fill="var(--ch-b,#22d3ee)" opacity="0.55" stroke="var(--ch-b,#22d3ee)" stroke-width="1.5"/><text x="507.9" y="252.1" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">Standard Diag.</text><circle cx="574.6" cy="285.1" r="13.0" fill="var(--ch-b,#22d3ee)" opacity="0.55" stroke="var(--ch-b,#22d3ee)" stroke-width="1.5"/><circle cx="413.4" cy="251.1" r="6.9" fill="var(--ch-b,#22d3ee)" opacity="0.55" stroke="var(--ch-b,#22d3ee)" stroke-width="1.5"/><circle cx="466.9" cy="275.8" r="9.4" fill="var(--ch-b,#22d3ee)" opacity="0.55" stroke="var(--ch-b,#22d3ee)" stroke-width="1.5"/><circle cx="488.9" cy="287.3" r="9.3" fill="#4b5878" opacity="0.55" stroke="#4b5878" stroke-width="1.5"/><circle cx="547.5" cy="304.4" r="11.7" fill="#4b5878" opacity="0.55" stroke="#4b5878" stroke-width="1.5"/><circle cx="582.2" cy="320.5" r="17.6" fill="#4b5878" opacity="0.55" stroke="#4b5878" stroke-width="1.5"/><text x="582.2" y="297.0" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">Mylan</text><circle cx="548.8" cy="326.3" r="14.7" fill="#4b5878" opacity="0.55" stroke="#4b5878" stroke-width="1.5"/><text x="548.8" y="283.6" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">Hetero</text><circle cx="404.5" cy="308.0" r="7.6" fill="#4b5878" opacity="0.55" stroke="#4b5878" stroke-width="1.5"/><circle cx="221.2" cy="219.9" r="6.4" fill="#4b5878" opacity="0.55" stroke="#4b5878" stroke-width="1.5"/><circle cx="399.5" cy="320.9" r="7.1" fill="#4b5878" opacity="0.55" stroke="#4b5878" stroke-width="1.5"/><circle cx="357.3" cy="318.0" r="9.6" fill="#4b5878" opacity="0.55" stroke="#4b5878" stroke-width="1.5"/><circle cx="271.0" cy="306.9" r="6.8" fill="#4b5878" opacity="0.55" stroke="#4b5878" stroke-width="1.5"/><circle cx="179.0" cy="302.6" r="5.7" fill="#4b5878" opacity="0.55" stroke="#4b5878" stroke-width="1.5"/><text x="385.0" y="424.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">ETKİ  (harcama %40 · kritiklik %25 · baskın molekül %20 · ülke yaygınlığı %15)</text><text x="24.0" y="211.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle" transform="rotate(-90,24.0,211.0)">OLASILIK</text><text x="70.0" y="21.0" font-size="10.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">Risk = etki × olasılık. Daire alanı yıllık harcamayla orantılı.</text><rect x="70.0" y="435.0" width="11.0" height="11.0" rx="2.5" fill="var(--ch-c,#f472b6)"/><text x="86.0" y="444.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start">Kritik</text><rect x="166.0" y="435.0" width="11.0" height="11.0" rx="2.5" fill="var(--ch-w,#fbbf24)"/><text x="182.0" y="444.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start">Yüksek</text><rect x="262.0" y="435.0" width="11.0" height="11.0" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="278.0" y="444.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start">Orta</text><rect x="358.0" y="435.0" width="11.0" height="11.0" rx="2.5" fill="#4b5878"/><text x="374.0" y="444.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start">Düşük</text></svg><p class="not">Yatay eksen etki, dikey eksen olasılık, daire alanı yıllık harcama. 1 tedarikçi kritik, 2 tedarikçi yüksek, 7 tedarikçi orta, 10 tedarikçi düşük risk sınıfında.</p></figure>
+
+<h3>11.1 Yüksek riskli tedarikçiler neden öne çıkıyor?</h3>
+<p>Bir risk sınıflandırması, kanıtını göstermeden işe yaramaz. İlk beş tedarikçinin her biri için
+sayılar aşağıda.</p>
+
+
+<div class="kutu u">
+<h3>1. Orgenics — risk 65,7 (kritik)</h3>
+<p><strong>Etki:</strong> 147,7 mn $ harcama (%27,3
+toplam), 754 sipariş satırı, 32 ülke. Satırlarının
+%88'i birinci basamak tedavi ürünü. Harcamasının
+%88'i tek bir üründe yoğunlaşmış:
+<em>HIV 1/2, Determine Complete HIV Kit</em>.</p>
+<p><strong>Olasılık:</strong> küçültülmüş geç teslim oranı %12,7 (genel ortalama
+%5,4), tedarik süresi standart sapması 58 gün.
+98 satır geç teslim edildi; bu satırların tutarı 26,1 mn $.
+En kötü yılı 2007: %37,5 geç teslim.
+En uzun tek gecikme 83 gün.</p>
+</div>
+<div class="kutu">
+<h3>2. Aurobindo Pharma — risk 51,1 (yüksek)</h3>
+<p><strong>Etki:</strong> 91,4 mn $ harcama (%16,9
+toplam), 667 sipariş satırı, 21 ülke. Satırlarının
+%81'i birinci basamak tedavi ürünü. Harcamasının
+%30'u tek bir üründe yoğunlaşmış:
+<em>Efavirenz</em>.</p>
+<p><strong>Olasılık:</strong> küçültülmüş geç teslim oranı %13,6 (genel ortalama
+%5,4), tedarik süresi standart sapması 71 gün.
+93 satır geç teslim edildi; bu satırların tutarı 18,6 mn $.
+En kötü yılı 2011: %26,4 geç teslim.
+En uzun tek gecikme 150 gün.</p>
+</div>
+<div class="kutu">
+<h3>3. Cipla — risk 41,3 (yüksek)</h3>
+<p><strong>Etki:</strong> 39,7 mn $ harcama (%7,3
+toplam), 175 sipariş satırı, 16 ülke. Satırlarının
+%97'si birinci basamak tedavi ürünü. Harcamasının
+%41'i tek bir üründe yoğunlaşmış:
+<em>Tenofovir Disoproxil Fumarate</em>.</p>
+<p><strong>Olasılık:</strong> küçültülmüş geç teslim oranı %12,0 (genel ortalama
+%5,4), tedarik süresi standart sapması 74 gün.
+23 satır geç teslim edildi; bu satırların tutarı 6,4 mn $.
+En kötü yılı 2010: %42,3 geç teslim.
+En uzun tek gecikme 127 gün.</p>
+</div>
+<div class="kutu">
+<h3>4. Shanghai Kehua (KHB) — risk 25,5 (orta)</h3>
+<p><strong>Etki:</strong> 7,3 mn $ harcama (%1,4
+toplam), 70 sipariş satırı, 6 ülke. Satırlarının
+%100'ü birinci basamak tedavi ürünü. Harcamasının
+%92'si tek bir üründe yoğunlaşmış:
+<em>HIV 1/2, Colloidal Gold, Diagnostic Kit, Antibody</em>.</p>
+<p><strong>Olasılık:</strong> küçültülmüş geç teslim oranı %3,6 (genel ortalama
+%5,4), tedarik süresi standart sapması 73 gün.
+2 satır geç teslim edildi; bu satırların tutarı 0,2 mn $.
+En kötü yılı 2014: %11,1 geç teslim.
+En uzun tek gecikme 49 gün.</p>
+</div>
+<div class="kutu">
+<h3>5. Strides Arcolab — risk 25,0 (orta)</h3>
+<p><strong>Etki:</strong> 22,5 mn $ harcama (%4,1
+toplam), 93 sipariş satırı, 11 ülke. Satırlarının
+%91'i birinci basamak tedavi ürünü. Harcamasının
+%56'sı tek bir üründe yoğunlaşmış:
+<em>Lamivudine</em>.</p>
+<p><strong>Olasılık:</strong> küçültülmüş geç teslim oranı %4,6 (genel ortalama
+%5,4), tedarik süresi standart sapması 60 gün.
+4 satır geç teslim edildi; bu satırların tutarı 1,2 mn $.
+En kötü yılı 2014: %14,3 geç teslim.
+En uzun tek gecikme 58 gün.</p>
+</div>
+
+<p class="not">Listenin alt sıralarındaki iki tedarikçinin geç teslim oranı genel ortalamanın
+<em>altında</em> olduğu hâlde orta risk sınıfında: risk skoruna gecikme kadar tedarik süresi
+değişkenliği de giriyor ve her ikisinin σ'sı 70 günün üzerinde. Ayrıca bu iki tedarikçide geç
+teslim sayısı tek haneli; oranları birkaç satırın üzerinde duruyor ve küçültme düzeltmesinden
+sonra bile temkinli okunmalı.</p>
+
+<h3>11.2 Tek kaynak yoğunlaşması</h3>
+<p>Tedarikçi bazlı risk, ürün bazlı risk değildir. Bir tedarikçi düşük riskli olsa bile tek
+kaynaksa, o molekül risklidir.</p>
+
+<figure><figcaption>En çok harcama yapılan moleküllerde tedarik yoğunlaşması</figcaption><svg class="grafik" viewBox="0 0 790 334" width="100%" role="img" aria-label="Molekul bazinda tedarik yogunlasmasi" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="230.0" y1="26" x2="230.0" y2="284.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="230.0" y="300.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%0</text><line x1="314.0" y1="26" x2="314.0" y2="284.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="314.0" y="300.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%20</text><line x1="398.0" y1="26" x2="398.0" y2="284.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="398.0" y="300.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%40</text><line x1="482.0" y1="26" x2="482.0" y2="284.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="482.0" y="300.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%60</text><line x1="566.0" y1="26" x2="566.0" y2="284.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="566.0" y="300.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%80</text><line x1="650.0" y1="26" x2="650.0" y2="284.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="650.0" y="300.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%100</text><text x="440.0" y="316.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">en büyük satıcının harcamadaki payı</text><rect x="230.0" y="35.0" width="405.3" height="10.0" rx="2.5" fill="var(--ch-c,#f472b6)"/><text x="222.0" y="42.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="end">HIV 1/2, Determine Complete HIV K…</text><text x="641.3" y="42.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%96</text><text x="712.0" y="42.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">8 satıcı</text><text x="778.0" y="42.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$134,2 mn</text><rect x="230.0" y="53.0" width="237.7" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="222.0" y="60.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Efavirenz</text><text x="473.7" y="60.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%57</text><text x="712.0" y="60.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">12 satıcı</text><text x="778.0" y="60.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$48,1 mn</text><rect x="230.0" y="71.0" width="260.4" height="10.0" rx="2.5" fill="var(--ch-w,#fbbf24)"/><text x="222.0" y="78.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Efavirenz/Lamivudine/Tenofovir Di…</text><text x="496.4" y="78.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%62</text><text x="712.0" y="78.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">4 satıcı</text><text x="778.0" y="78.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$42,0 mn</text><rect x="230.0" y="89.0" width="322.1" height="10.0" rx="2.5" fill="var(--ch-w,#fbbf24)"/><text x="222.0" y="96.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Lopinavir/Ritonavir</text><text x="558.1" y="96.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%77</text><text x="712.0" y="96.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">12 satıcı</text><text x="778.0" y="96.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$37,6 mn</text><rect x="230.0" y="107.0" width="197.0" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="222.0" y="114.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Tenofovir Disoproxil Fumarate</text><text x="433.0" y="114.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%47</text><text x="712.0" y="114.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">10 satıcı</text><text x="778.0" y="114.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$34,7 mn</text><rect x="230.0" y="125.0" width="142.8" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="222.0" y="132.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Lamivudine/Nevirapine/Zidovudine</text><text x="378.8" y="132.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%34</text><text x="712.0" y="132.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">5 satıcı</text><text x="778.0" y="132.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$30,3 mn</text><rect x="230.0" y="143.0" width="241.9" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="222.0" y="150.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Lamivudine</text><text x="477.9" y="150.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%58</text><text x="712.0" y="150.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">11 satıcı</text><text x="778.0" y="150.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$22,0 mn</text><rect x="230.0" y="161.0" width="210.8" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="222.0" y="168.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Efavirenz/Emtricitabine/Tenofovir…</text><text x="446.8" y="168.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%50</text><text x="712.0" y="168.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">6 satıcı</text><text x="778.0" y="168.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$20,7 mn</text><rect x="230.0" y="179.0" width="420.0" height="10.0" rx="2.5" fill="var(--ch-c,#f472b6)"/><text x="222.0" y="186.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="end">HIV 1/2, Uni-Gold HIV Kit</text><text x="656.0" y="186.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%100</text><text x="712.0" y="186.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">2 satıcı</text><text x="778.0" y="186.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$20,3 mn</text><rect x="230.0" y="197.0" width="410.3" height="10.0" rx="2.5" fill="var(--ch-c,#f472b6)"/><text x="222.0" y="204.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="end">HIV 1/2, Determine HIV Kit, witho…</text><text x="646.3" y="204.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%98</text><text x="712.0" y="204.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">3 satıcı</text><text x="778.0" y="204.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$17,8 mn</text><rect x="230.0" y="215.0" width="103.7" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="222.0" y="222.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Nevirapine</text><text x="339.7" y="222.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%25</text><text x="712.0" y="222.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">10 satıcı</text><text x="778.0" y="222.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$16,9 mn</text><rect x="230.0" y="233.0" width="165.5" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="222.0" y="240.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Lamivudine/Tenofovir Disoproxil F…</text><text x="401.5" y="240.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%39</text><text x="712.0" y="240.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">5 satıcı</text><text x="778.0" y="240.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$16,9 mn</text><rect x="230.0" y="251.0" width="158.8" height="10.0" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="222.0" y="258.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Lamivudine/Zidovudine</text><text x="394.8" y="258.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%38</text><text x="712.0" y="258.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">6 satıcı</text><text x="778.0" y="258.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$16,4 mn</text><rect x="230.0" y="269.0" width="352.4" height="10.0" rx="2.5" fill="var(--ch-w,#fbbf24)"/><text x="222.0" y="276.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Zidovudine</text><text x="588.4" y="276.5" font-size="8.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%84</text><text x="712.0" y="276.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">9 satıcı</text><text x="778.0" y="276.5" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">$11,4 mn</text><text x="222.0" y="18.0" font-size="10.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">En çok harcama yapılan 14 molekülde tedarik yoğunlaşması</text></svg><p class="not">Çubuk, o moleküldeki harcamanın en büyük tedarikçiye giden payını gösteriyor. Kırmızı çubuklar %90'ın üzerinde, yani fiilen tek kaynak.</p></figure>
+
+<p>Rakamlarla: 47 molekülün 10'unda tek tedarikçi var
+(harcamanın %3,4'ü) ve <strong>bunların hepsi birinci basamak
+tedavi ürünü</strong>. 30 molekülde yoğunlaşma endeksi (HHI) 0,5'in üzerinde;
+bu moleküller harcamanın %50'sini oluşturuyor.
+Ayrıca 12 molekül tek bir üretim tesisinden geliyor — tedarikçi çeşitliliği
+olsa bile üretim tesisi tek ise risk azalmaz.</p>
+
+<div class="tablo"><table><thead><tr><th>Molekül</th><th class="s">Tedarikçi</th><th class="s">En büyük payı</th><th class="s">HHI</th><th class="s">Harcama</th><th class="s">Kritik ürün</th></tr></thead><tbody><tr><td>HIV 1/2, Determine Complete HIV Kit</td><td class="s">8</td><td class="s">%96</td><td class="s">0,93</td><td class="s">134,2 mn $</td><td class="s">%94</td></tr><tr><td>Efavirenz</td><td class="s">12</td><td class="s">%57</td><td class="s">0,35</td><td class="s">48,1 mn $</td><td class="s">%62</td></tr><tr><td>Efavirenz/Lamivudine/Tenofovir Disoproxil Fumar…</td><td class="s">4</td><td class="s">%62</td><td class="s">0,49</td><td class="s">42,0 mn $</td><td class="s">%83</td></tr><tr><td>Lopinavir/Ritonavir</td><td class="s">12</td><td class="s">%77</td><td class="s">0,60</td><td class="s">37,6 mn $</td><td class="s">%87</td></tr><tr><td>Tenofovir Disoproxil Fumarate</td><td class="s">10</td><td class="s">%47</td><td class="s">0,41</td><td class="s">34,7 mn $</td><td class="s">%65</td></tr><tr><td>Lamivudine/Nevirapine/Zidovudine</td><td class="s">5</td><td class="s">%34</td><td class="s">0,24</td><td class="s">30,3 mn $</td><td class="s">%80</td></tr><tr><td>Lamivudine</td><td class="s">11</td><td class="s">%58</td><td class="s">0,41</td><td class="s">22,0 mn $</td><td class="s">%54</td></tr><tr><td>Efavirenz/Emtricitabine/Tenofovir Disoproxil Fu…</td><td class="s">6</td><td class="s">%50</td><td class="s">0,39</td><td class="s">20,7 mn $</td><td class="s">%89</td></tr><tr><td>HIV 1/2, Uni-Gold HIV Kit</td><td class="s">2</td><td class="s">%100</td><td class="s">1,00</td><td class="s">20,3 mn $</td><td class="s">%79</td></tr><tr><td>HIV 1/2, Determine HIV Kit, without Lancets</td><td class="s">3</td><td class="s">%98</td><td class="s">0,95</td><td class="s">17,8 mn $</td><td class="s">%95</td></tr><tr><td>Nevirapine</td><td class="s">10</td><td class="s">%25</td><td class="s">0,21</td><td class="s">16,9 mn $</td><td class="s">%64</td></tr><tr><td>Lamivudine/Tenofovir Disoproxil Fumarate</td><td class="s">5</td><td class="s">%39</td><td class="s">0,32</td><td class="s">16,9 mn $</td><td class="s">%94</td></tr><tr><td>Lamivudine/Zidovudine</td><td class="s">6</td><td class="s">%38</td><td class="s">0,28</td><td class="s">16,4 mn $</td><td class="s">%56</td></tr><tr><td>Zidovudine</td><td class="s">9</td><td class="s">%84</td><td class="s">0,71</td><td class="s">11,4 mn $</td><td class="s">%51</td></tr></tbody><caption>Harcaması en büyük 14 molekülde tedarik yoğunlaşması. HHI 1,00 = tek kaynak.</caption></table></div>
+</section>
+
+<hr class="ayrac">
+
+<section id="model">
+<h2>12 · Gecikme riski tahmini</h2>
+
+<p>Soru şu: bir sevkiyat yola çıkmadan, yalnızca sipariş anında bilinenlere bakarak geç kalma
+olasılığını kestirebilir miyiz? Hedef, teslim tarihinin vaat edilen tarihten sonra olmasıdır.</p>
+
+<h3>12.1 Sızıntıyı önlemek için uygulanan kurallar</h3>
+<ol class="kurallar">
+ <li><strong>Zaman bazlı ayrım.</strong> Rastgele bölme değil takvim bölmesi: eğitim
+ 2006–2012 (6 490 satır,
+ %9,26 geç), test 2013–2015
+ (3 811 satır, %15,32 geç). Model geleceği hiç görmez.</li>
+ <li><strong>Yalnızca karar anında bilinen alanlar.</strong> Gerçekleşen teslim tarihi, kayıt
+ tarihi, gerçekleşen tedarik süresi, navlun ve ağırlık <em>sevkiyat bittikten sonra</em> bilinir;
+ hiçbiri kullanılmadı. Kullanılanlar: tedarikçi, ülke, ürün grubu, alt sınıf, molekül, üretim
+ tesisi, teslim şekli, sevk modu, vaat edilen tedarik süresi, miktar, tutar, birim ve paket fiyatı,
+ kritiklik, kanal ve ay. Toplam 20 değişken.</li>
+ <li><strong>Geçmiş oranlar yalnızca eğitim penceresinden.</strong> Tedarikçinin, ülkenin,
+ molekülün ve üretim tesisinin geçmiş geç teslim oranı yalnızca 2013 öncesinden
+ hesaplandı ve teste olduğu gibi taşındı; test dönemindeki hiçbir satır bu oranlara katkı vermez.</li>
+ <li><strong>Küçük gruplarda düzeltme.</strong> Geçmiş oranlar k=30 ile genel ortalamaya çekildi;
+ tek siparişlik bir tedarikçinin %100 veya %0 oranı modele ham girmez.</li>
+</ol>
+
+<h3>12.2 Sonuçlar</h3>
+<div class="tablo"><table><thead><tr><th>Model</th><th class="s">AUC</th><th class="s">%95 güven aralığı</th><th class="s">PR-AUC</th><th class="s">Brier</th><th class="s">Üst %10 lift</th></tr></thead><tbody><tr><td>Genel ortalama (temel)</td><td class="s">—</td><td class="s">—</td><td class="s">0,1532</td><td class="s">0,13343</td><td class="s">—</td></tr><tr><td>Satıcının geçmiş oranı (temel)</td><td class="s">0,702</td><td class="s">0,687 – 0,717</td><td class="s">0,2562</td><td class="s">0,12879</td><td class="s">—</td></tr><tr><td>Tek bayrak: RDC kanalı mı (temel)</td><td class="s">0,748</td><td class="s">0,730 – 0,764</td><td class="s">0,2796</td><td class="s">0,32695</td><td class="s">—</td></tr><tr><td>Lojistik regresyon</td><td class="s">0,654</td><td class="s">0,635 – 0,674</td><td class="s">0,2109</td><td class="s">0,13611</td><td class="s">0,89×</td></tr><tr><td>Gradyan artırma</td><td class="s">0,674</td><td class="s">0,653 – 0,694</td><td class="s">0,2335</td><td class="s">0,13388</td><td class="s">1,69×</td></tr></tbody><caption>Test penceresi: 2013–2015, 3 811 satır, 584 geç teslim (%15,32). Güven aralıkları 400 bootstrap çekilişinden.</caption></table></div>
+
+<div class="kutu u">
+<h3>Model, tek bir bayrağı geçemedi</h3>
+<p>Gradyan artırma modelinin AUC'si 0,674. Ama
+&quot;bu sevkiyat depodan mı çıkıyor?&quot; sorusunun tek başına AUC'si
+<strong>0,748</strong> — yani tek bir ikili bayrak, on altı
+değişkenli modelden daha iyi ayırıyor. PR-AUC'de de aynı:
+0,2796 karşı 0,2335.
+Bu, modelin başarısız olduğu anlamına gelmez; <em>sinyalin neredeyse tamamının tek bir yapısal
+ayrımda olduğu</em> anlamına gelir. Depo çıkışlı sevkiyatlar test döneminde
+%30,1 oranında geç kalıyor, doğrudan sevkiyatlar %3,9.</p>
+</div>
+
+<h3>12.3 Kanal içinde model bir şey katıyor mu?</h3>
+<p>Doğru soru şu: bayrağı bildikten <em>sonra</em> model hâlâ bilgi veriyor mu? Her kanalın içinde
+ayrı ayrı bakıldığında cevap ikiye ayrılıyor.</p>
+
+<div class="tablo"><table><thead><tr><th>Kanal</th><th class="s">Test satırı</th><th class="s">Geç teslim</th><th class="s">Taban oran</th><th class="s">Model AUC</th><th class="s">Tedarikçi geçmişi AUC</th><th class="s">Model PR-AUC</th></tr></thead><tbody><tr><td>Doğrudan sevkiyat</td><td class="s">2 149</td><td class="s">84</td><td class="s">%3,91</td><td class="s">0,697</td><td class="s">0,618</td><td class="s">0,0887</td></tr><tr><td>RDC sevkiyatı</td><td class="s">1 662</td><td class="s">500</td><td class="s">%30,08</td><td class="s">0,523</td><td class="s">0,500</td><td class="s">0,3157</td></tr></tbody><caption>Kanal içi ayırt edicilik. 0,50 rastgele tahmin demektir.</caption></table></div>
+
+<p>Doğrudan sevkiyatlarda model AUC 0,697 ile tedarikçinin
+yalın geçmiş oranını (0,618) geçiyor; burada
+gerçek, kullanılabilir bir sinyal var — ama yalnızca 84 geç teslim üzerinden,
+yani temkinli okunmalı. Depo kanalında ise model AUC
+0,523, yani <strong>rastgeleye eşit</strong>. Depo
+çıkışlarının neden geciktiği bu veri setindeki hiçbir alanla açıklanmıyor; açıklama büyük
+ihtimalle depo stok durumu, iç tahsis kuralları veya ulaşım kapasitesi gibi kayıtta olmayan
+şeylerde.</p>
+
+<figure><figcaption>Risk dilimlerinde gerçekleşen geç teslim oranı</figcaption><svg class="grafik" viewBox="0 0 790 264" width="100%" role="img" aria-label="Model risk dilimlerinde gerceklesen gec teslim orani" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="62" y1="212.0" x2="700" y2="212.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="215.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0%</text><line x1="62" y1="170.0" x2="700" y2="170.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="173.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">8%</text><line x1="62" y1="128.0" x2="700" y2="128.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="131.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">16%</text><line x1="62" y1="86.0" x2="700" y2="86.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="89.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">24%</text><line x1="62" y1="44.0" x2="700" y2="44.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="56.0" y="47.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">32%</text><line x1="62" y1="131.6" x2="700" y2="131.6" stroke="var(--ch-c,#f472b6)" stroke-width="1.6" stroke-dasharray="5 4"/><text x="704.0" y="134.8" font-size="9" fill="var(--ch-c,#f472b6)" text-anchor="start">taban %15.3</text><rect x="76.0" y="75.6" width="35.7" height="136.4" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="93.9" y="69.6" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%26</text><text x="93.9" y="228.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">1</text><rect x="139.8" y="71.5" width="35.7" height="140.5" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="157.7" y="65.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%27</text><text x="157.7" y="228.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2</text><rect x="203.6" y="97.7" width="35.7" height="114.3" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="221.5" y="91.7" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%22</text><text x="221.5" y="228.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">3</text><rect x="267.4" y="110.0" width="35.7" height="102.0" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="285.3" y="104.0" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%19</text><text x="285.3" y="228.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">4</text><rect x="331.2" y="123.8" width="35.7" height="88.2" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="349.1" y="117.8" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%17</text><text x="349.1" y="228.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">5</text><rect x="395.0" y="143.1" width="35.7" height="68.9" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="412.9" y="137.1" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%13</text><text x="412.9" y="228.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">6</text><rect x="458.8" y="150.0" width="35.7" height="62.0" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="476.7" y="144.0" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%12</text><text x="476.7" y="228.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">7</text><rect x="522.6" y="155.5" width="35.7" height="56.5" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="540.5" y="149.5" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%11</text><text x="540.5" y="228.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">8</text><rect x="586.4" y="183.1" width="35.7" height="28.9" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="604.3" y="177.1" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%6</text><text x="604.3" y="228.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">9</text><rect x="650.2" y="205.1" width="35.7" height="6.9" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="668.1" y="199.1" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%1</text><text x="668.1" y="228.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">10</text><text x="381.0" y="244.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">risk dilimi (1 = en riskli %10)</text><text x="62.0" y="22.0" font-size="10.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">Test penceresinde gerçekleşen geç teslim oranı, model risk dilimine göre</text></svg><p class="not">Test satırları model skoruna göre ona bölündü. En riskli %10'da gerçekleşen oran %26,0, en güvenli %10'da %1,3.</p></figure>
+
+<p>Dilimler düzenli azalıyor: model <strong>riskli sevkiyatı bulmakta zayıf, güvenli sevkiyatı
+ayırmakta güçlü</strong>. En güvenli dilimde geç teslim oranı
+%1,3 — taban oranın
+0,09 katı. Operasyonel karşılığı şudur: model
+hangi sevkiyatları takip etmeye <em>gerek olmadığını</em> söyleyerek takip kapasitesini
+serbest bırakabilir; hangi sevkiyatın geç kalacağını söyleyemez.</p>
+
+<figure><figcaption>Kalibrasyon</figcaption><svg class="grafik" viewBox="0 0 380 308" width="100%" role="img" aria-label="Model kalibrasyon egrisi" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="58" y1="268.0" x2="330" y2="268.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="52.0" y="271.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">%0</text><text x="58.0" y="283.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%0</text><line x1="58" y1="208.5" x2="330" y2="208.5" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="52.0" y="211.7" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">%9</text><text x="126.0" y="283.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%9</text><line x1="58" y1="149.0" x2="330" y2="149.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="52.0" y="152.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">%19</text><text x="194.0" y="283.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%19</text><line x1="58" y1="89.5" x2="330" y2="89.5" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="52.0" y="92.7" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">%28</text><text x="262.0" y="283.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%28</text><line x1="58" y1="30.0" x2="330" y2="30.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="52.0" y="33.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">%38</text><text x="330.0" y="283.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%38</text><line x1="58" y1="268" x2="330" y2="30" stroke="var(--ch-tx2,#8793ad)" stroke-width="1.2" stroke-dasharray="4 4"/><path d="M58.7,252.2 L61.4,223.2 L66.2,194.2 L75.6,189.1 L95.3,161.2 L124.0,128.3 L170.0,124.6 L294.5,101.9" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2.2"/><circle cx="58.7" cy="252.2" r="3.2" fill="var(--ch-a,#8b5cf6)"/><circle cx="61.4" cy="223.2" r="3.2" fill="var(--ch-a,#8b5cf6)"/><circle cx="66.2" cy="194.2" r="3.2" fill="var(--ch-a,#8b5cf6)"/><circle cx="75.6" cy="189.1" r="3.2" fill="var(--ch-a,#8b5cf6)"/><circle cx="95.3" cy="161.2" r="3.2" fill="var(--ch-a,#8b5cf6)"/><circle cx="124.0" cy="128.3" r="3.2" fill="var(--ch-a,#8b5cf6)"/><circle cx="170.0" cy="124.6" r="3.2" fill="var(--ch-a,#8b5cf6)"/><circle cx="294.5" cy="101.9" r="3.2" fill="var(--ch-a,#8b5cf6)"/><text x="194.0" y="300.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">tahmin edilen risk</text><text x="16.0" y="149.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle" transform="rotate(-90,16.0,149.0)">gerçekleşen</text><text x="48.0" y="18.0" font-size="10.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">Kalibrasyon</text></svg><p class="not">Tahmin edilen risk ile gerçekleşen oranın karşılaştırması. Kesikli çizgi mükemmel kalibrasyon. Eğri çizginin altında kalıyor: model riski sistematik olarak düşük tahmin ediyor, çünkü eğitim penceresindeki taban oran test penceresindekinden düşük.</p></figure>
+
+<p>Kalibrasyon eğrisi, modelin olasılıklarının olduğu gibi kullanılamayacağını gösteriyor:
+eğitim döneminde geç teslim oranı %9,26 iken test döneminde
+%15,32'ye çıkmış. Model eski dünyaya göre kalibre; mutlak olasılık yerine
+<em>sıralama</em> olarak kullanılmalıdır.</p>
+
+<div class="tablo"><table><thead><tr><th>Değişken</th><th class="s">AUC düşüşü</th></tr></thead><tbody><tr><td>Satıcının geçmiş geç oranı</td><td class="s">0,0882</td></tr><tr><td>Üretim tesisinin geçmiş oranı</td><td class="s">0,0173</td></tr><tr><td>Miktar (log)</td><td class="s">0,0163</td></tr><tr><td>Molekülün geçmiş geç oranı</td><td class="s">0,0154</td></tr><tr><td>Ülkenin geçmiş geç oranı</td><td class="s">0,0146</td></tr><tr><td>Satır tutarı (log)</td><td class="s">0,0129</td></tr><tr><td>Birim fiyat</td><td class="s">0,0123</td></tr><tr><td>Ülke</td><td class="s">0,0061</td></tr><tr><td>Vaat edilen tedarik süresi (gün)</td><td class="s">0,0041</td></tr><tr><td>Birinci basamak ürün mü</td><td class="s">0,0041</td></tr></tbody><caption>Permütasyon önemi: değişken karıştırıldığında AUC ne kadar düşüyor.</caption></table></div>
+
+<p class="not">Tedarikçinin geçmiş oranı, diğer tüm değişkenlerin toplamından baskın. Bu, modelin
+aslında &quot;geçmişte geciken yine geciker&quot; kuralını öğrendiğini gösteriyor — işe yarar ama
+yeni bir tedarikçi için hiçbir şey söylemez.</p>
+</section>
+
+<hr class="ayrac">
+
+<section id="oneri">
+<h2>13 · Öneriler</h2>
+
+<p>Her öneri bir bulguya bağlı, ölçülebilir bir hedefi var ve <strong>test edilebilir</strong>:
+hangi veriyle, ne kadar sürede, hangi eşikle doğrulanacağı yazılı. Hiçbiri bu veri setinden
+nedensel bir sonuç çıkarmıyor; hepsi bir deney önerisi.</p>
+
+<div class="oneri">
+<h3>1. Teslim tarihi kaydını düzelt (her şeyden önce)</h3>
+<p><strong>Bulgu:</strong> Doğrudan sevkiyatların %86,5'inde
+teslim tarihi plana birebir eşit; bazı tedarikçilerde oran %97–100.</p>
+<p><strong>Aksiyon:</strong> Teslim tarihi, planlanan tarihten kopyalanamayacak biçimde alınmalı:
+alıcı tarafın imzalı teslim alma kaydı (GRN) veya taşıyıcının POD tarihi zorunlu alan yapılmalı.
+Plan tarihiyle aynı gün girilen kayıtlar için ayrı bir onay adımı konmalı.</p>
+<p><strong>Test:</strong> Değişiklikten 6 ay sonra tam-gün oranı ölçülür. Hedef: doğrudan
+sevkiyatlarda oranın depo kanalının bandına (%6–22) yaklaşması. Bu gerçekleşmeden diğer
+tedarikçi KPI'larına güvenilmemeli.</p>
+</div>
+
+<div class="oneri">
+<h3>2. Kalite verisi toplamaya başla</h3>
+<p><strong>Bulgu:</strong> Dört temel KPI'dan ikisi (kusur oranı, sipariş karşılama oranı) ve
+iptal oranı bu veri setinde hesaplanamıyor. Tedarikçi skoru bu yüzden kalite körü.</p>
+<p><strong>Aksiyon:</strong> Teslim kaydına üç alan eklenmeli:
+<code>Ordered Quantity</code> (sipariş edilen miktar), <code>Accepted / Rejected Quantity</code>
+(kabul–ret) ve <code>QC Result</code> (kalite denetimi sonucu). Üçü de teslim alma anında zaten
+biliniyor; kaydedilmiyor.</p>
+<p><strong>Test:</strong> Bir yıllık veriyle kusur oranı ve karşılama oranı hesaplanır, bileşik
+skora dördüncü boyut olarak eklenir. Hedef: skor sıralamasının kalite eklenince ne kadar
+değiştiğini ölçmek — eğer çok değişiyorsa mevcut skor yanlış tedarikçileri ödüllendiriyordu.</p>
+</div>
+
+<div class="oneri">
+<h3>3. Emniyet stoğunu ortalama süreye değil, süre sapmasına göre kur</h3>
+<p><strong>Bulgu:</strong> Geç teslim oranı düşük (%5,3) ama tedarik süresi
+standart sapması 79 gün. Pharmacy Direct
+(σ=133 gün), OraSure
+(σ=92) ve Emcure Pharmaceuticals
+(σ=90) en oynak üç tedarikçi.</p>
+<p><strong>Aksiyon:</strong> Her tedarikçi için emniyet stoğu <code>z × σ</code> formülüyle
+yeniden hesaplanmalı. %95 hizmet düzeyi için gereken gün sayısı tedarikçiye göre
+72 ile 218 gün arasında
+değişiyor — tek bir kurumsal &quot;30 gün stok&quot; kuralı bu tabloyla uyumsuz.</p>
+<p><strong>Test:</strong> En oynak üç tedarikçinin ürünlerinde stok seviyesi yeni formüle
+çekilir, diğerleri değişmez. 12 ay sonra iki grupta stok-out gün sayısı ve ortalama stok
+değeri karşılaştırılır. Hedef: stok-out'ta azalma, toplam stok değerinde %10'dan fazla artış
+olmaması.</p>
+</div>
+
+<div class="oneri">
+<h3>4. Tek kaynaklı kritik moleküllerde ikinci tedarikçi niteliklendir</h3>
+<p><strong>Bulgu:</strong> 10 molekülde tek tedarikçi var ve hepsi birinci basamak
+tedavi ürünü. 30 molekülde yoğunlaşma endeksi 0,5'in üstünde; bu moleküller
+harcamanın %50'sini oluşturuyor. 12 molekül
+tek bir üretim tesisine bağlı.</p>
+<p><strong>Aksiyon:</strong> Önceliklendirme harcamaya değil, <em>harcama × kritiklik ×
+yoğunlaşma</em> çarpımına göre yapılmalı. Listenin başındaki moleküller için ikinci tedarikçi
+niteliklendirme süreci başlatılmalı; ikinci kaynak aynı üretim tesisinden besleniyorsa risk
+azalmaz, bu kontrol edilmeli.</p>
+<p><strong>Test:</strong> 18 ay sonra hedef moleküllerde HHI ölçülür. Hedef: ilk on molekülde
+HHI'nın 0,5'in altına inmesi ve ikinci tedarikçiden en az bir tam sipariş döngüsünün
+tamamlanmış olması.</p>
+</div>
+
+<div class="oneri">
+<h3>5. Fiyat farkını sözleşmeye bağla, ama teslim şekliyle birlikte</h3>
+<p><strong>Bulgu:</strong> Aynı ürün-yılda en pahalı ile en ucuz tedarikçi arasındaki fark
+medyanda %40; teorik üst sınır 36,7 mn $
+(%9,6).</p>
+<p><strong>Aksiyon:</strong> Fiyat primi en yüksek tedarikçilerle (Pharmacy Direct,
+JSI R&amp;T Institute) yıllık fiyat görüşmesi açılmalı — ama kıyas
+yapılırken teslim şekli eşitlenmeli: EXW fiyatı DDP fiyatıyla karşılaştırılamaz, aradaki navlun
+ve sigorta alıcıya kalır.</p>
+<p><strong>Test:</strong> Pilot olarak en büyük üç molekülde eşitlenmiş teslim şekliyle yeniden
+fiyat alınır. Hedef: 12 ay içinde ağırlıklı fiyat priminin yarıya inmesi, teslim süresi
+medyanının %10'dan fazla uzamaması.</p>
+</div>
+
+<div class="oneri">
+<h3>6. Takip kapasitesini modelin güvenli dilimine göre dağıt</h3>
+<p><strong>Bulgu:</strong> Model riskli sevkiyatı bulmakta zayıf (üst %10'da lift
+1,69×) ama güvenli sevkiyatı ayırmakta güçlü: en güvenli dilimde geç
+teslim oranı %1,3.</p>
+<p><strong>Aksiyon:</strong> Aktif takip (haftalık tedarikçi teması) en güvenli iki dilimden
+kaldırılıp üst dilimlere kaydırılmalı. Bu bir tahmin kararı değil, kapasite tahsisi kararıdır;
+modelin zayıf tarafına değil güçlü tarafına dayanır.</p>
+<p><strong>Test:</strong> Altı ay boyunca güvenli dilimde takip azaltılır, kontrol grubunda
+sürdürülür. Hedef: iki grupta geç teslim oranı farkının istatistiksel olarak anlamsız kalması
+(yani takibi azaltmanın zarar vermemesi) ve serbest kalan saatin üst dilimlerde kullanılması.</p>
+</div>
+
+<div class="oneri">
+<h3>7. Kritik ürünlerde neden daha çok gecikildiğini araştır</h3>
+<p><strong>Bulgu:</strong> Birinci basamak tedavi ürünlerinde geç teslim oranı
+%6,89, diğerlerinde
+%0,84 — sekiz kattan fazla fark. Deniz yoluyla gelen
+sevkiyatlarda oran %17,8, hava yolunda
+%5,1.</p>
+<p><strong>Aksiyon:</strong> Bu bir kök neden sorusudur, veriden cevaplanamaz. Kritik ürünlerin
+tedarik zinciri haritası çıkarılmalı: hangi adım (üretim, parti serbest bırakma, gümrük, iç
+dağıtım) gecikmeyi üretiyor? Veri setinde yalnızca iki tarih var; ara kilometre taşları
+kaydedilmiyor.</p>
+<p><strong>Test:</strong> Pilot olarak en büyük üç kritik molekülde dört ara tarih kaydedilmeye
+başlanır. Altı ay sonra gecikmenin hangi adımda biriktiği ölçülür. Hedef: gecikmenin
+%70'inden fazlasının tek bir adıma atanabilmesi.</p>
+</div>
+</section>
+
+<hr class="ayrac">
+
+<section id="sinir">
+<h2>14 · Sınırlamalar</h2>
+
+<ul class="sinir">
+<li><strong>Teslim tarihinin bağımsızlığı şüpheli.</strong> Raporun en büyük sınırı bu ve
+4. bölümde ayrıntısıyla gösterildi. Doğrudan sevkiyatlarda geç teslim oranı alt sınır olarak
+okunmalı; tedarikçiler arası karşılaştırma, ölçüm eksikliğinin tedarikçiden tedarikçiye
+değişmesi ölçüsünde yanlıdır.</li>
+
+<li><strong>Kalite hiç ölçülmedi.</strong> Kusur, ret, iade ve kalite denetimi kaydı veri setinde
+yok. Bileşik skor dört boyuttan üçünü kapsıyor. Kusurlu teslimat yapan bir tedarikçi bu raporda
+yüksek puan alabilir; bu bir ihtimal değil, verinin yapısal boşluğu.</li>
+
+<li><strong>Sipariş edilen miktar yok.</strong> Dosya yalnızca teslim edilmiş satırları içeriyor.
+Sipariş karşılama oranı, kısmi teslimat ve iptal hesaplanamaz. Hiç teslim edilmemiş bir sipariş
+bu veride görünmez — yani en ağır tedarik başarısızlıkları kayıtta hiç yok.</li>
+
+<li><strong>Bileşik skor bir tercihtir, ölçüm değildir.</strong>
+2 000 rastgele ağırlık denemesinde
+19 tedarikçinin sırası 5 basamaktan fazla oynadı.
+Yalnızca en üst ve en alt birkaç isim ağırlıktan bağımsız. Ortadaki sıralama karar dayanağı
+olarak kullanılmamalı.</li>
+
+<li><strong>Ülke etkisi tedarikçiden ayrıştırılmadı.</strong> Geç teslim oranı ülkeye göre
+%0,0 ile
+%21,0 arasında değişiyor. Zor ülkelere çalışan
+bir tedarikçi, kendi performansı iyi olsa bile kötü görünür. Doğru düzeltme için tedarikçi-ülke
+çapraz etkisini modelleyen bir çok düzeyli kurulum gerekir; satır sayısı buna yetmiyor.</li>
+
+<li><strong>Tedarik süresi yalnızca bir alt kümede ölçülebiliyor.</strong> PO tarihi doğrudan
+sevkiyatların %6,7'sinde
+kaydedilmemiş, depo sevkiyatlarının hiçbirinde yok. σ hesapları
+4 586 satıra dayanıyor.</li>
+
+<li><strong>Veri 2015'te bitiyor.</strong> Dokuz yıllık bir kayıt, bugünkü tedarikçi
+performansını temsil etmez. Fiyatlar, tedarikçi yapısı ve lojistik koşullar o tarihten bu yana
+değişti. Rapordaki tedarikçi isimleri birer örnek vakadır; bugünkü bir satın alma kararına
+dayanak yapılamaz.</li>
+
+<li><strong>Tahmin belirsizliği.</strong> Test penceresinde yalnızca
+584 geç teslim var; doğrudan sevkiyat kanalında bu sayı
+84'e düşüyor. AUC'nin %95 güven aralığı gradyan artırma için
+0,653 – 0,694. Model bir öncelik sırası
+üretir; olasılıkları olduğu gibi kullanmak için yeniden kalibre edilmesi gerekir.</li>
+
+<li><strong>Ölçülmeyen etkenler.</strong> Depo kanalındaki gecikmeler bu veri setindeki hiçbir
+alanla açıklanamıyor (kanal içi model AUC 0,523). Stok
+durumu, bütçe onay süreleri, gümrük bekleme süreleri, parti serbest bırakma, tedarikçi kapasite
+tahsisi, sözleşme koşulları ve talep tahmini hatası kayıtta yok. Gecikmenin gerçek nedenleri
+büyük olasılıkla bunların arasında.</li>
+
+<li><strong>Tek program, tek sektör.</strong> Veri, tek bir kamu sağlık programının
+antiretroviral ve test kiti alımlarını kapsıyor. Sonuçlar genel bir tedarik zinciri ölçütü
+değildir; yöntem taşınabilir, sayılar taşınamaz.</li>
+</ul>
+</section>
+
+<hr class="ayrac">
+
+<footer>
+<p>Veri kaynağı: SCMS Delivery History Dataset (USAID / PEPFAR Supply Chain Management System) —
+10 324 sipariş satırı, 2006–2015.
+Ham veri bu raporla birlikte dağıtılmıyor; yalnızca toplulaştırılmış sonuçlar yer alıyor.</p>
+<p>Tüm sayılar <code>cikti/*.json</code> dosyalarından okunur; rapordaki hiçbir değer elle
+yazılmamıştır. Grafikler HTML'e gömülü SVG'dir ve çevrimdışı çalışır.</p>
+</footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,1710 @@
+{
+ "molekul": [
+  {
+   "molekul": "HIV 1/2, Determine Complete HIV Kit",
+   "satici": 8,
+   "satir": 552,
+   "tutar": 134248796.8,
+   "kritik": 0.938,
+   "ulke": 29,
+   "hhi": 0.932,
+   "ana_satici": "Orgenics, Ltd",
+   "ana_pay": 96.5
+  },
+  {
+   "molekul": "Efavirenz",
+   "satici": 12,
+   "satir": 427,
+   "tutar": 48075051.71,
+   "kritik": 0.616,
+   "ulke": 15,
+   "hhi": 0.351,
+   "ana_satici": "Aurobindo Pharma Limited",
+   "ana_pay": 56.6
+  },
+  {
+   "molekul": "Efavirenz/Lamivudine/Tenofovir Disoproxil Fumarate",
+   "satici": 4,
+   "satir": 109,
+   "tutar": 42010597.26,
+   "kritik": 0.826,
+   "ulke": 10,
+   "hhi": 0.492,
+   "ana_satici": "MYLAN LABORATORIES LTD (FORMERLY MATRIX LABORATORIES)",
+   "ana_pay": 62.0
+  },
+  {
+   "molekul": "Lopinavir/Ritonavir",
+   "satici": 12,
+   "satir": 383,
+   "tutar": 37574200.33,
+   "kritik": 0.867,
+   "ulke": 19,
+   "hhi": 0.605,
+   "ana_satici": "ABBVIE LOGISTICS (FORMERLY ABBOTT LOGISTICS BV)",
+   "ana_pay": 76.7
+  },
+  {
+   "molekul": "Tenofovir Disoproxil Fumarate",
+   "satici": 10,
+   "satir": 196,
+   "tutar": 34735713.82,
+   "kritik": 0.648,
+   "ulke": 6,
+   "hhi": 0.41,
+   "ana_satici": "CIPLA LIMITED",
+   "ana_pay": 46.9
+  },
+  {
+   "molekul": "Lamivudine/Nevirapine/Zidovudine",
+   "satici": 5,
+   "satir": 130,
+   "tutar": 30272381.37,
+   "kritik": 0.8,
+   "ulke": 11,
+   "hhi": 0.243,
+   "ana_satici": "MYLAN LABORATORIES LTD (FORMERLY MATRIX LABORATORIES)",
+   "ana_pay": 34.0
+  },
+  {
+   "molekul": "Lamivudine",
+   "satici": 11,
+   "satir": 284,
+   "tutar": 22024538.21,
+   "kritik": 0.539,
+   "ulke": 14,
+   "hhi": 0.405,
+   "ana_satici": "STRIDES ARCOLAB LIMITED",
+   "ana_pay": 57.6
+  },
+  {
+   "molekul": "Efavirenz/Emtricitabine/Tenofovir Disoproxil Fumarate",
+   "satici": 6,
+   "satir": 36,
+   "tutar": 20670906.38,
+   "kritik": 0.889,
+   "ulke": 8,
+   "hhi": 0.387,
+   "ana_satici": "MYLAN LABORATORIES LTD (FORMERLY MATRIX LABORATORIES)",
+   "ana_pay": 50.2
+  },
+  {
+   "molekul": "HIV 1/2, Uni-Gold HIV Kit",
+   "satici": 2,
+   "satir": 329,
+   "tutar": 20318444.11,
+   "kritik": 0.787,
+   "ulke": 21,
+   "hhi": 1.0,
+   "ana_satici": "Trinity Biotech, Plc",
+   "ana_pay": 100.0
+  },
+  {
+   "molekul": "HIV 1/2, Determine HIV Kit, without Lancets",
+   "satici": 3,
+   "satir": 108,
+   "tutar": 17835937.24,
+   "kritik": 0.954,
+   "ulke": 13,
+   "hhi": 0.955,
+   "ana_satici": "Orgenics, Ltd",
+   "ana_pay": 97.7
+  },
+  {
+   "molekul": "Nevirapine",
+   "satici": 10,
+   "satir": 271,
+   "tutar": 16870581.89,
+   "kritik": 0.638,
+   "ulke": 14,
+   "hhi": 0.209,
+   "ana_satici": "HETERO LABS LIMITED",
+   "ana_pay": 24.7
+  },
+  {
+   "molekul": "Lamivudine/Tenofovir Disoproxil Fumarate",
+   "satici": 5,
+   "satir": 63,
+   "tutar": 16869450.55,
+   "kritik": 0.937,
+   "ulke": 10,
+   "hhi": 0.32,
+   "ana_satici": "HETERO LABS LIMITED",
+   "ana_pay": 39.4
+  },
+  {
+   "molekul": "Lamivudine/Zidovudine",
+   "satici": 6,
+   "satir": 146,
+   "tutar": 16438774.26,
+   "kritik": 0.562,
+   "ulke": 14,
+   "hhi": 0.281,
+   "ana_satici": "Aurobindo Pharma Limited",
+   "ana_pay": 37.8
+  },
+  {
+   "molekul": "Zidovudine",
+   "satici": 9,
+   "satir": 194,
+   "tutar": 11383726.4,
+   "kritik": 0.51,
+   "ulke": 14,
+   "hhi": 0.713,
+   "ana_satici": "Aurobindo Pharma Limited",
+   "ana_pay": 83.9
+  },
+  {
+   "molekul": "Abacavir",
+   "satici": 8,
+   "satir": 185,
+   "tutar": 9812067.18,
+   "kritik": 0.411,
+   "ulke": 7,
+   "hhi": 0.212,
+   "ana_satici": "GLAXOSMITHKLINE EXPORT LIMITED",
+   "ana_pay": 26.9
+  },
+  {
+   "molekul": "HIV 1/2, Stat-Pak HIV, Kit",
+   "satici": 2,
+   "satir": 93,
+   "tutar": 8069488.59,
+   "kritik": 1.0,
+   "ulke": 5,
+   "hhi": 0.999,
+   "ana_satici": "CHEMBIO DIAGNOSTIC SYSTEMS, INC.",
+   "ana_pay": 100.0
+  },
+  {
+   "molekul": "Atazanavir/Ritonavir",
+   "satici": 2,
+   "satir": 54,
+   "tutar": 7048239.0,
+   "kritik": 0.926,
+   "ulke": 7,
+   "hhi": 0.53,
+   "ana_satici": "MYLAN LABORATORIES LTD (FORMERLY MATRIX LABORATORIES)",
+   "ana_pay": 62.2
+  },
+  {
+   "molekul": "HIV 1/2, Colloidal Gold, Diagnostic Kit, Antibody",
+   "satici": 1,
+   "satir": 69,
+   "tutar": 6725764.5,
+   "kritik": 1.0,
+   "ulke": 5,
+   "hhi": 1.0,
+   "ana_satici": "SHANGHAI KEHUA BIOENGINEERING CO.,LTD.  (KHB)",
+   "ana_pay": 100.0
+  },
+  {
+   "molekul": "HIV 1/2, Bioline 3.0 Kit, Lancets, Capillary pipets, Alcohol swabs included",
+   "satici": 1,
+   "satir": 64,
+   "tutar": 6674745.0,
+   "kritik": 1.0,
+   "ulke": 10,
+   "hhi": 1.0,
+   "ana_satici": "Standard Diagnostics, Inc.",
+   "ana_pay": 100.0
+  },
+  {
+   "molekul": "Lamivudine/Nevirapine/Stavudine",
+   "satici": 4,
+   "satir": 41,
+   "tutar": 5666649.25,
+   "kritik": 0.829,
+   "ulke": 7,
+   "hhi": 0.71,
+   "ana_satici": "CIPLA LIMITED",
+   "ana_pay": 82.8
+  },
+  {
+   "molekul": "Emtricitabine/Tenofovir Disoproxil Fumarate",
+   "satici": 8,
+   "satir": 61,
+   "tutar": 5245757.35,
+   "kritik": 0.328,
+   "ulke": 5,
+   "hhi": 0.398,
+   "ana_satici": "Aurobindo Pharma Limited",
+   "ana_pay": 52.3
+  },
+  {
+   "molekul": "HIV 1/2, Bioline 3.0 Kit (no accessories)",
+   "satici": 1,
+   "satir": 17,
+   "tutar": 2000206.7,
+   "kritik": 1.0,
+   "ulke": 4,
+   "hhi": 1.0,
+   "ana_satici": "Standard Diagnostics, Inc.",
+   "ana_pay": 100.0
+  },
+  {
+   "molekul": "Didanosine EC",
+   "satici": 5,
+   "satir": 41,
+   "tutar": 1924757.72,
+   "kritik": 0.512,
+   "ulke": 6,
+   "hhi": 0.513,
+   "ana_satici": "BRISTOL-MYERS SQUIBB",
+   "ana_pay": 64.2
+  },
+  {
+   "molekul": "Didanosine",
+   "satici": 7,
+   "satir": 205,
+   "tutar": 1721533.24,
+   "kritik": 0.522,
+   "ulke": 15,
+   "hhi": 0.354,
+   "ana_satici": "BRISTOL-MYERS SQUIBB",
+   "ana_pay": 41.8
+  },
+  {
+   "molekul": "Stavudine",
+   "satici": 7,
+   "satir": 120,
+   "tutar": 1597110.36,
+   "kritik": 0.433,
+   "ulke": 9,
+   "hhi": 0.316,
+   "ana_satici": "Aurobindo Pharma Limited",
+   "ana_pay": 42.2
+  },
+  {
+   "molekul": "Abacavir/Lamivudine",
+   "satici": 3,
+   "satir": 19,
+   "tutar": 1591787.55,
+   "kritik": 0.842,
+   "ulke": 8,
+   "hhi": 0.4,
+   "ana_satici": "MYLAN LABORATORIES LTD (FORMERLY MATRIX LABORATORIES)",
+   "ana_pay": 54.4
+  },
+  {
+   "molekul": "Saquinavir",
+   "satici": 3,
+   "satir": 33,
+   "tutar": 1470862.5,
+   "kritik": 0.697,
+   "ulke": 7,
+   "hhi": 0.973,
+   "ana_satici": "Hoffmann-La Roche ltd Basel",
+   "ana_pay": 98.6
+  },
+  {
+   "molekul": "Abacavir/Lamivudine/Zidovudine",
+   "satici": 2,
+   "satir": 11,
+   "tutar": 1060965.48,
+   "kritik": 0.909,
+   "ulke": 2,
+   "hhi": 0.501,
+   "ana_satici": "MYLAN LABORATORIES LTD (FORMERLY MATRIX LABORATORIES)",
+   "ana_pay": 52.5
+  },
+  {
+   "molekul": "HIV, Genie II HIV-1/HIV-2 Kit",
+   "satici": 1,
+   "satir": 16,
+   "tutar": 902931.0,
+   "kritik": 1.0,
+   "ulke": 2,
+   "hhi": 1.0,
+   "ana_satici": "BIO-RAD LABORATORIES (FRANCE)",
+   "ana_pay": 100.0
+  },
+  {
+   "molekul": "HIV 1/2/O, First Response HIV 1-2.0, v.3.0 Cards Kit",
+   "satici": 1,
+   "satir": 11,
+   "tutar": 868153.0,
+   "kritik": 1.0,
+   "ulke": 4,
+   "hhi": 1.0,
+   "ana_satici": "Premier Medical Corporation Ltd.",
+   "ana_pay": 100.0
+  },
+  {
+   "molekul": "Ritonavir",
+   "satici": 6,
+   "satir": 116,
+   "tutar": 721417.15,
+   "kritik": 0.905,
+   "ulke": 11,
+   "hhi": 0.775,
+   "ana_satici": "ABBVIE LOGISTICS (FORMERLY ABBOTT LOGISTICS BV)",
+   "ana_pay": 87.6
+  },
+  {
+   "molekul": "Artemether/Lumefantrine",
+   "satici": 3,
+   "satir": 12,
+   "tutar": 603630.94,
+   "kritik": 0.917,
+   "ulke": 1,
+   "hhi": 0.625,
+   "ana_satici": "NOVARTIS PHARMA SERVICES AG",
+   "ana_pay": 75.6
+  },
+  {
+   "molekul": "HIV 1/2, OraQuick Advance HIV Rapid Antibody Kit",
+   "satici": 2,
+   "satir": 44,
+   "tutar": 530450.0,
+   "kritik": 1.0,
+   "ulke": 9,
+   "hhi": 0.987,
+   "ana_satici": "Orasure Technologies Inc.",
+   "ana_pay": 99.3
+  },
+  {
+   "molekul": "Atazanavir",
+   "satici": 7,
+   "satir": 31,
+   "tutar": 492916.86,
+   "kritik": 0.774,
+   "ulke": 5,
+   "hhi": 0.298,
+   "ana_satici": "EMCURE PHARMACEUTICALS LTD",
+   "ana_pay": 43.4
+  },
+  {
+   "molekul": "Lamivudine/Stavudine",
+   "satici": 3,
+   "satir": 12,
+   "tutar": 480095.39,
+   "kritik": 1.0,
+   "ulke": 5,
+   "hhi": 0.951,
+   "ana_satici": "STRIDES ARCOLAB LIMITED",
+   "ana_pay": 97.5
+  },
+  {
+   "molekul": "HIV 1/2, Capillus HIV Kit",
+   "satici": 3,
+   "satir": 27,
+   "tutar": 466823.25,
+   "kritik": 0.963,
+   "ulke": 4,
+   "hhi": 0.931,
+   "ana_satici": "Trinity Biotech, Plc",
+   "ana_pay": 96.4
+  },
+  {
+   "molekul": "Raltegravir",
+   "satici": 4,
+   "satir": 44,
+   "tutar": 466311.33,
+   "kritik": 0.591,
+   "ulke": 5,
+   "hhi": 0.783,
+   "ana_satici": "MERCK SHARP & DOHME IDEA GMBH (FORMALLY MERCK SHARP & DOHME B.V.)",
+   "ana_pay": 88.2
+  },
+  {
+   "molekul": "Darunavir",
+   "satici": 6,
+   "satir": 42,
+   "tutar": 462167.86,
+   "kritik": 0.714,
+   "ulke": 4,
+   "hhi": 0.64,
+   "ana_satici": "ASPEN PHARMACARE",
+   "ana_pay": 78.7
+  },
+  {
+   "molekul": "HIV 1/2, Stat-Pak Dipstick Assay Kit",
+   "satici": 1,
+   "satir": 15,
+   "tutar": 453269.1,
+   "kritik": 1.0,
+   "ulke": 2,
+   "hhi": 1.0,
+   "ana_satici": "CHEMBIO DIAGNOSTIC SYSTEMS, INC.",
+   "ana_pay": 100.0
+  },
+  {
+   "molekul": "Indinavir",
+   "satici": 1,
+   "satir": 12,
+   "tutar": 331511.24,
+   "kritik": 0.833,
+   "ulke": 5,
+   "hhi": 1.0,
+   "ana_satici": "MERCK SHARP & DOHME IDEA GMBH (FORMALLY MERCK SHARP & DOHME B.V.)",
+   "ana_pay": 100.0
+  },
+  {
+   "molekul": "Chase Buffer, Determine, 100 Tests, 2.5ml x 1 Vial",
+   "satici": 3,
+   "satir": 40,
+   "tutar": 205585.0,
+   "kritik": 0.4,
+   "ulke": 7,
+   "hhi": 0.834,
+   "ana_satici": "Orgenics, Ltd",
+   "ana_pay": 90.9
+  },
+  {
+   "molekul": "HIV 1/2, Clearview Complete Kit",
+   "satici": 2,
+   "satir": 15,
+   "tutar": 143020.0,
+   "kritik": 1.0,
+   "ulke": 2,
+   "hhi": 0.997,
+   "ana_satici": "Orgenics, Ltd",
+   "ana_pay": 99.8
+  },
+  {
+   "molekul": "Etravirine",
+   "satici": 5,
+   "satir": 32,
+   "tutar": 131288.54,
+   "kritik": 0.625,
+   "ulke": 3,
+   "hhi": 0.438,
+   "ana_satici": "ASPEN PHARMACARE",
+   "ana_pay": 62.0
+  },
+  {
+   "molekul": "Sulfadoxine/Pyrimethamine",
+   "satici": 4,
+   "satir": 13,
+   "tutar": 128306.95,
+   "kritik": 0.923,
+   "ulke": 4,
+   "hhi": 0.41,
+   "ana_satici": "AMSTELFARMA B.V.",
+   "ana_pay": 47.8
+  },
+  {
+   "molekul": "HIV, Capillary Tubes, for Determine, EDTA, 50uL,100 Pcs",
+   "satici": 1,
+   "satir": 34,
+   "tutar": 120412.0,
+   "kritik": 0.559,
+   "ulke": 4,
+   "hhi": 1.0,
+   "ana_satici": "Orgenics, Ltd",
+   "ana_pay": 100.0
+  },
+  {
+   "molekul": "HIV, Lancet, Safety, for HIV Test kits, 100 Pcs",
+   "satici": 1,
+   "satir": 42,
+   "tutar": 46694.15,
+   "kritik": 0.786,
+   "ulke": 14,
+   "hhi": 1.0,
+   "ana_satici": "Orgenics, Ltd",
+   "ana_pay": 100.0
+  },
+  {
+   "molekul": "HIV, OraQuick Controls Kit, 3 Vials",
+   "satici": 1,
+   "satir": 11,
+   "tutar": 4252.5,
+   "kritik": 1.0,
+   "ulke": 2,
+   "hhi": 1.0,
+   "ana_satici": "Orasure Technologies Inc.",
+   "ana_pay": 100.0
+  }
+ ],
+ "yogunlasma": {
+  "molekul_sayisi": 47,
+  "tek_satici": 10,
+  "tek_satici_tutar_pay": 3.37,
+  "hhi_0_5_uzeri": 30,
+  "hhi_0_5_uzeri_tutar_pay": 50.01,
+  "kritik_tek_satici": 10,
+  "uretim_tesisi": 84,
+  "tek_tesis": 12
+ },
+ "matris": [
+  {
+   "satici": "Orgenics, Ltd",
+   "tutar": 147703351.01,
+   "kritik_pay": 88.46,
+   "ulke": 32,
+   "tek_kaynak_tutar": 167106.15,
+   "baskin_tutar": 147499300.84,
+   "E_harcama": 100.0,
+   "E_kritik": 88.5,
+   "E_yayginlik": 100.0,
+   "E_tekkaynak": 100.0,
+   "etki": 97.1,
+   "gec_duz": 12.71,
+   "sure_std": 57.88,
+   "gec_son": 19.27,
+   "gec_onceki": 8.2,
+   "trend": 11.07,
+   "P_gec": 93.4,
+   "P_degisken": 16.1,
+   "P_trend": 100.0,
+   "olasilik": 67.7,
+   "risk": 65.7,
+   "sinif": "Kritik",
+   "skor": 33.5
+  },
+  {
+   "satici": "Aurobindo Pharma Limited",
+   "tutar": 91364525.67,
+   "kritik_pay": 80.96,
+   "ulke": 21,
+   "tek_kaynak_tutar": 0.0,
+   "baskin_tutar": 14748761.19,
+   "E_harcama": 92.5,
+   "E_kritik": 81.0,
+   "E_yayginlik": 64.5,
+   "E_tekkaynak": 87.8,
+   "etki": 84.5,
+   "gec_duz": 13.58,
+   "sure_std": 71.35,
+   "gec_son": 5.43,
+   "gec_onceki": 17.18,
+   "trend": -11.75,
+   "P_gec": 100.0,
+   "P_degisken": 31.2,
+   "P_trend": 23.0,
+   "olasilik": 60.5,
+   "risk": 51.1,
+   "sinif": "Yuksek",
+   "skor": 37.0
+  },
+  {
+   "satici": "CIPLA LIMITED",
+   "tutar": 39658694.6,
+   "kritik_pay": 96.57,
+   "ulke": 16,
+   "tek_kaynak_tutar": 0.0,
+   "baskin_tutar": 8051809.94,
+   "E_harcama": 79.4,
+   "E_kritik": 96.6,
+   "E_yayginlik": 48.4,
+   "E_tekkaynak": 84.5,
+   "etki": 80.1,
+   "gec_duz": 12.01,
+   "sure_std": 74.16,
+   "gec_son": 0.0,
+   "gec_onceki": 18.55,
+   "trend": -18.55,
+   "P_gec": 88.0,
+   "P_degisken": 34.4,
+   "P_trend": 0.0,
+   "olasilik": 51.6,
+   "risk": 41.3,
+   "sinif": "Yuksek",
+   "skor": 25.0
+  },
+  {
+   "satici": "SHANGHAI KEHUA BIOENGINEERING CO.,LTD.  (KHB)",
+   "tutar": 7325764.5,
+   "kritik_pay": 100.0,
+   "ulke": 6,
+   "tek_kaynak_tutar": 6725764.5,
+   "baskin_tutar": 6725764.5,
+   "E_harcama": 53.1,
+   "E_kritik": 100.0,
+   "E_yayginlik": 16.1,
+   "E_tekkaynak": 83.6,
+   "etki": 65.4,
+   "gec_duz": 3.63,
+   "sure_std": 72.65,
+   "gec_son": 6.06,
+   "gec_onceki": 0.0,
+   "trend": 6.06,
+   "P_gec": 24.2,
+   "P_degisken": 32.7,
+   "P_trend": 83.1,
+   "olasilik": 39.0,
+   "risk": 25.5,
+   "sinif": "Orta",
+   "skor": 50.1
+  },
+  {
+   "satici": "STRIDES ARCOLAB LIMITED",
+   "tutar": 22485465.06,
+   "kritik_pay": 91.4,
+   "ulke": 11,
+   "tek_kaynak_tutar": 0.0,
+   "baskin_tutar": 577469.82,
+   "E_harcama": 70.6,
+   "E_kritik": 91.4,
+   "E_yayginlik": 32.3,
+   "E_tekkaynak": 70.5,
+   "etki": 70.0,
+   "gec_duz": 4.57,
+   "sure_std": 59.59,
+   "gec_son": 7.14,
+   "gec_onceki": 3.08,
+   "trend": 4.07,
+   "P_gec": 31.3,
+   "P_degisken": 18.0,
+   "P_trend": 76.4,
+   "olasilik": 35.7,
+   "risk": 25.0,
+   "sinif": "Orta",
+   "skor": 49.2
+  },
+  {
+   "satici": "EMCURE PHARMACEUTICALS LTD",
+   "tutar": 5756840.4,
+   "kritik_pay": 97.56,
+   "ulke": 8,
+   "tek_kaynak_tutar": 0.0,
+   "baskin_tutar": 2661948.0,
+   "E_harcama": 49.3,
+   "E_kritik": 97.6,
+   "E_yayginlik": 22.6,
+   "E_tekkaynak": 78.7,
+   "etki": 63.2,
+   "gec_duz": 5.11,
+   "sure_std": 90.21,
+   "gec_son": 0.0,
+   "gec_onceki": 13.33,
+   "trend": -13.33,
+   "P_gec": 35.4,
+   "P_degisken": 52.3,
+   "P_trend": 17.6,
+   "olasilik": 37.8,
+   "risk": 23.9,
+   "sinif": "Orta",
+   "skor": 19.0
+  },
+  {
+   "satici": "Standard Diagnostics, Inc.",
+   "tutar": 8887045.9,
+   "kritik_pay": 96.94,
+   "ulke": 13,
+   "tek_kaynak_tutar": 8674951.7,
+   "baskin_tutar": 8874951.7,
+   "E_harcama": 56.1,
+   "E_kritik": 96.9,
+   "E_yayginlik": 38.7,
+   "E_tekkaynak": 85.1,
+   "etki": 69.5,
+   "gec_duz": 4.39,
+   "sure_std": 73.41,
+   "gec_son": 0.0,
+   "gec_onceki": 5.19,
+   "trend": -5.19,
+   "P_gec": 30.0,
+   "P_degisken": 33.5,
+   "P_trend": 45.1,
+   "olasilik": 34.2,
+   "risk": 23.8,
+   "sinif": "Orta",
+   "skor": 54.0
+  },
+  {
+   "satici": "ABBVIE LOGISTICS (FORMERLY ABBOTT LOGISTICS BV)",
+   "tutar": 29448061.22,
+   "kritik_pay": 96.54,
+   "ulke": 17,
+   "tek_kaynak_tutar": 0.0,
+   "baskin_tutar": 29448061.22,
+   "E_harcama": 74.8,
+   "E_kritik": 96.5,
+   "E_yayginlik": 51.6,
+   "E_tekkaynak": 91.4,
+   "etki": 80.1,
+   "gec_duz": 1.49,
+   "sure_std": 77.36,
+   "gec_son": 1.1,
+   "gec_onceki": 1.2,
+   "trend": -0.1,
+   "P_gec": 7.9,
+   "P_degisken": 37.9,
+   "P_trend": 62.3,
+   "olasilik": 29.3,
+   "risk": 23.5,
+   "sinif": "Orta",
+   "skor": 44.0
+  },
+  {
+   "satici": "Orasure Technologies Inc.",
+   "tutar": 1581202.5,
+   "kritik_pay": 100.0,
+   "ulke": 9,
+   "tek_kaynak_tutar": 4252.5,
+   "baskin_tutar": 531202.5,
+   "E_harcama": 29.1,
+   "E_kritik": 100.0,
+   "E_yayginlik": 25.8,
+   "E_tekkaynak": 70.1,
+   "etki": 54.5,
+   "gec_duz": 3.05,
+   "sure_std": 91.62,
+   "gec_son": 0.0,
+   "gec_onceki": 2.13,
+   "trend": -2.13,
+   "P_gec": 19.7,
+   "P_degisken": 53.9,
+   "P_trend": 55.4,
+   "olasilik": 38.8,
+   "risk": 21.1,
+   "sinif": "Orta",
+   "skor": 44.6
+  },
+  {
+   "satici": "MERCK SHARP & DOHME IDEA GMBH (FORMALLY MERCK SHARP & DOHME B.V.)",
+   "tutar": 8776716.72,
+   "kritik_pay": 89.71,
+   "ulke": 9,
+   "tek_kaynak_tutar": 331511.24,
+   "baskin_tutar": 742586.24,
+   "E_harcama": 55.9,
+   "E_kritik": 89.7,
+   "E_yayginlik": 25.8,
+   "E_tekkaynak": 71.9,
+   "etki": 63.0,
+   "gec_duz": 2.68,
+   "sure_std": 76.68,
+   "gec_son": 0.0,
+   "gec_onceki": 1.85,
+   "trend": -1.85,
+   "P_gec": 16.9,
+   "P_degisken": 37.2,
+   "P_trend": 56.4,
+   "olasilik": 31.9,
+   "risk": 20.1,
+   "sinif": "Orta",
+   "skor": 49.8
+  },
+  {
+   "satici": "CHEMBIO DIAGNOSTIC SYSTEMS, INC.",
+   "tutar": 8520709.6,
+   "kritik_pay": 100.0,
+   "ulke": 6,
+   "tek_kaynak_tutar": 453269.1,
+   "baskin_tutar": 8518959.6,
+   "E_harcama": 55.4,
+   "E_kritik": 100.0,
+   "E_yayginlik": 16.1,
+   "E_tekkaynak": 84.8,
+   "etki": 66.5,
+   "gec_duz": 1.89,
+   "sure_std": 74.68,
+   "gec_son": 0.0,
+   "gec_onceki": 1.43,
+   "trend": -1.43,
+   "P_gec": 10.9,
+   "P_degisken": 34.9,
+   "P_trend": 57.8,
+   "olasilik": 28.7,
+   "risk": 19.1,
+   "sinif": "Dusuk",
+   "skor": 52.6
+  },
+  {
+   "satici": "Trinity Biotech, Plc",
+   "tutar": 20769341.25,
+   "kritik_pay": 80.06,
+   "ulke": 22,
+   "tek_kaynak_tutar": 0.0,
+   "baskin_tutar": 20767496.25,
+   "E_harcama": 69.3,
+   "E_kritik": 80.1,
+   "E_yayginlik": 67.7,
+   "E_tekkaynak": 89.6,
+   "etki": 75.8,
+   "gec_duz": 0.68,
+   "sure_std": 71.4,
+   "gec_son": 0.0,
+   "gec_onceki": 0.49,
+   "trend": -0.49,
+   "P_gec": 1.7,
+   "P_degisken": 31.3,
+   "P_trend": 61.0,
+   "olasilik": 23.9,
+   "risk": 18.1,
+   "sinif": "Dusuk",
+   "skor": 66.6
+  },
+  {
+   "satici": "MYLAN LABORATORIES LTD (FORMERLY MATRIX LABORATORIES)",
+   "tutar": 72213665.51,
+   "kritik_pay": 78.86,
+   "ulke": 17,
+   "tek_kaynak_tutar": 0.0,
+   "baskin_tutar": 30808386.76,
+   "E_harcama": 88.8,
+   "E_kritik": 78.9,
+   "E_yayginlik": 51.6,
+   "E_tekkaynak": 91.7,
+   "etki": 81.3,
+   "gec_duz": 1.04,
+   "sure_std": 53.7,
+   "gec_son": 1.3,
+   "gec_onceki": 0.0,
+   "trend": 1.3,
+   "P_gec": 4.4,
+   "P_degisken": 11.4,
+   "P_trend": 67.0,
+   "olasilik": 19.4,
+   "risk": 15.8,
+   "sinif": "Dusuk",
+   "skor": 74.8
+  },
+  {
+   "satici": "HETERO LABS LIMITED",
+   "tutar": 42881567.05,
+   "kritik_pay": 71.84,
+   "ulke": 18,
+   "tek_kaynak_tutar": 0.0,
+   "baskin_tutar": 15239274.47,
+   "E_harcama": 80.7,
+   "E_kritik": 71.8,
+   "E_yayginlik": 54.8,
+   "E_tekkaynak": 87.9,
+   "etki": 76.0,
+   "gec_duz": 1.18,
+   "sure_std": 48.83,
+   "gec_son": 0.99,
+   "gec_onceki": 0.0,
+   "trend": 0.99,
+   "P_gec": 5.5,
+   "P_degisken": 6.0,
+   "P_trend": 66.0,
+   "olasilik": 17.8,
+   "risk": 13.5,
+   "sinif": "Dusuk",
+   "skor": 78.5
+  },
+  {
+   "satici": "ASPEN PHARMACARE",
+   "tutar": 3164725.01,
+   "kritik_pay": 85.37,
+   "ulke": 5,
+   "tek_kaynak_tutar": 0.0,
+   "baskin_tutar": 445342.65,
+   "E_harcama": 39.9,
+   "E_kritik": 85.4,
+   "E_yayginlik": 12.9,
+   "E_tekkaynak": 69.1,
+   "etki": 53.1,
+   "gec_duz": 3.7,
+   "sure_std": 47.23,
+   "gec_son": 0.0,
+   "gec_onceki": 3.23,
+   "trend": -3.23,
+   "P_gec": 24.7,
+   "P_degisken": 4.2,
+   "P_trend": 51.7,
+   "olasilik": 22.9,
+   "risk": 12.2,
+   "sinif": "Dusuk",
+   "skor": 67.2
+  },
+  {
+   "satici": "PHARMACY DIRECT",
+   "tutar": 873282.29,
+   "kritik_pay": 17.28,
+   "ulke": 1,
+   "tek_kaynak_tutar": 0.0,
+   "baskin_tutar": 62399.63,
+   "E_harcama": 19.8,
+   "E_kritik": 17.3,
+   "E_yayginlik": 0.0,
+   "E_tekkaynak": 58.7,
+   "etki": 24.0,
+   "gec_duz": 0.46,
+   "sure_std": 132.77,
+   "gec_son": 0.0,
+   "gec_onceki": NaN,
+   "trend": NaN,
+   "P_gec": 0.0,
+   "P_degisken": 100.0,
+   "P_trend": 62.6,
+   "olasilik": 47.5,
+   "risk": 11.4,
+   "sinif": "Dusuk",
+   "skor": 52.5
+  },
+  {
+   "satici": "BRISTOL-MYERS SQUIBB",
+   "tutar": 1971067.13,
+   "kritik_pay": 82.09,
+   "ulke": 9,
+   "tek_kaynak_tutar": 0.0,
+   "baskin_tutar": 1236314.53,
+   "E_harcama": 32.5,
+   "E_kritik": 82.1,
+   "E_yayginlik": 25.8,
+   "E_tekkaynak": 74.6,
+   "etki": 52.3,
+   "gec_duz": 1.68,
+   "sure_std": 50.14,
+   "gec_son": 0.0,
+   "gec_onceki": 0.0,
+   "trend": 0.0,
+   "P_gec": 9.3,
+   "P_degisken": 7.5,
+   "P_trend": 62.6,
+   "olasilik": 19.3,
+   "risk": 10.1,
+   "sinif": "Dusuk",
+   "skor": 70.8
+  },
+  {
+   "satici": "S. BUYS WHOLESALER",
+   "tutar": 9845708.91,
+   "kritik_pay": 27.53,
+   "ulke": 1,
+   "tek_kaynak_tutar": 0.0,
+   "baskin_tutar": 2400507.11,
+   "E_harcama": 57.7,
+   "E_kritik": 27.5,
+   "E_yayginlik": 0.0,
+   "E_tekkaynak": 78.1,
+   "etki": 45.6,
+   "gec_duz": 1.73,
+   "sure_std": 55.43,
+   "gec_son": 0.33,
+   "gec_onceki": 2.51,
+   "trend": -2.18,
+   "P_gec": 9.7,
+   "P_degisken": 13.4,
+   "P_trend": 55.3,
+   "olasilik": 20.1,
+   "risk": 9.2,
+   "sinif": "Dusuk",
+   "skor": 59.2
+  },
+  {
+   "satici": "MICRO LABS LIMITED",
+   "tutar": 1457654.62,
+   "kritik_pay": 71.43,
+   "ulke": 7,
+   "tek_kaynak_tutar": 0.0,
+   "baskin_tutar": 0.0,
+   "E_harcama": 27.8,
+   "E_kritik": 71.4,
+   "E_yayginlik": 19.4,
+   "E_tekkaynak": 0.0,
+   "etki": 31.9,
+   "gec_duz": 2.5,
+   "sure_std": 52.88,
+   "gec_son": 0.0,
+   "gec_onceki": 0.0,
+   "trend": 0.0,
+   "P_gec": 15.5,
+   "P_degisken": 10.5,
+   "P_trend": 62.6,
+   "olasilik": 23.2,
+   "risk": 7.4,
+   "sinif": "Dusuk",
+   "skor": 67.5
+  },
+  {
+   "satici": "JSI R&T INSTITUTE, INC.",
+   "tutar": 245897.59,
+   "kritik_pay": 18.92,
+   "ulke": 1,
+   "tek_kaynak_tutar": 0.0,
+   "baskin_tutar": 137459.17,
+   "E_harcama": 0.0,
+   "E_kritik": 18.9,
+   "E_yayginlik": 0.0,
+   "E_tekkaynak": 62.9,
+   "etki": 17.3,
+   "gec_duz": 3.92,
+   "sure_std": 43.48,
+   "gec_son": NaN,
+   "gec_onceki": 2.7,
+   "trend": NaN,
+   "P_gec": 26.4,
+   "P_degisken": 0.0,
+   "P_trend": 62.6,
+   "olasilik": 24.4,
+   "risk": 4.2,
+   "sinif": "Dusuk",
+   "skor": 54.0
+  }
+ ],
+ "agirlik": {
+  "etki": {
+   "harcama": 0.4,
+   "kritiklik": 0.25,
+   "ulke_yayginligi": 0.15,
+   "baskin_molekul": 0.2
+  },
+  "olasilik": {
+   "gec_teslim": 0.45,
+   "sure_degiskenligi": 0.35,
+   "kotulesme_trendi": 0.2
+  }
+ },
+ "sinif_dagilim": {
+  "Dusuk": 10,
+  "Orta": 7,
+  "Yuksek": 2,
+  "Kritik": 1
+ },
+ "kanit": [
+  {
+   "satici": "Orgenics, Ltd",
+   "risk": 65.7,
+   "sinif": "Kritik",
+   "tutar": 147703351.01,
+   "satir": 754,
+   "gec_duz": 12.71,
+   "sure_std": 57.87585824388201,
+   "kritik_pay": 88.5,
+   "ulke": 32,
+   "en_buyuk_molekul": "HIV 1/2, Determine Complete HIV Kit",
+   "en_buyuk_molekul_pay": 87.7,
+   "en_kotu_yil": {
+    "yil": 2007,
+    "gec": 37.5
+   },
+   "yil": [
+    {
+     "yil": 2007,
+     "n": 8.0,
+     "gec": 37.5
+    },
+    {
+     "yil": 2008,
+     "n": 79.0,
+     "gec": 1.3
+    },
+    {
+     "yil": 2009,
+     "n": 57.0,
+     "gec": 3.5
+    },
+    {
+     "yil": 2010,
+     "n": 73.0,
+     "gec": 17.8
+    },
+    {
+     "yil": 2011,
+     "n": 83.0,
+     "gec": 4.8
+    },
+    {
+     "yil": 2012,
+     "n": 127.0,
+     "gec": 9.4
+    },
+    {
+     "yil": 2013,
+     "n": 137.0,
+     "gec": 25.5
+    },
+    {
+     "yil": 2014,
+     "n": 81.0,
+     "gec": 13.6
+    },
+    {
+     "yil": 2015,
+     "n": 109.0,
+     "gec": 15.6
+    }
+   ],
+   "gec_satir": 98,
+   "gec_tutar": 26086043.78,
+   "en_uzun_gecikme": 83
+  },
+  {
+   "satici": "Aurobindo Pharma Limited",
+   "risk": 51.1,
+   "sinif": "Yuksek",
+   "tutar": 91364525.67,
+   "satir": 667,
+   "gec_duz": 13.58,
+   "sure_std": 71.35254533251785,
+   "kritik_pay": 81.0,
+   "ulke": 21,
+   "en_buyuk_molekul": "Efavirenz",
+   "en_buyuk_molekul_pay": 29.8,
+   "en_kotu_yil": {
+    "yil": 2011,
+    "gec": 26.4
+   },
+   "yil": [
+    {
+     "yil": 2006,
+     "n": 25.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2007,
+     "n": 21.0,
+     "gec": 9.5
+    },
+    {
+     "yil": 2008,
+     "n": 33.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2009,
+     "n": 43.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2010,
+     "n": 131.0,
+     "gec": 26.0
+    },
+    {
+     "yil": 2011,
+     "n": 144.0,
+     "gec": 26.4
+    },
+    {
+     "yil": 2012,
+     "n": 86.0,
+     "gec": 10.5
+    },
+    {
+     "yil": 2013,
+     "n": 78.0,
+     "gec": 10.3
+    },
+    {
+     "yil": 2014,
+     "n": 86.0,
+     "gec": 2.3
+    },
+    {
+     "yil": 2015,
+     "n": 20.0,
+     "gec": 0.0
+    }
+   ],
+   "gec_satir": 93,
+   "gec_tutar": 18637376.209999997,
+   "en_uzun_gecikme": 150
+  },
+  {
+   "satici": "CIPLA LIMITED",
+   "risk": 41.3,
+   "sinif": "Yuksek",
+   "tutar": 39658694.6,
+   "satir": 175,
+   "gec_duz": 12.01,
+   "sure_std": 74.16154857263913,
+   "kritik_pay": 96.6,
+   "ulke": 16,
+   "en_buyuk_molekul": "Tenofovir Disoproxil Fumarate",
+   "en_buyuk_molekul_pay": 41.1,
+   "en_kotu_yil": {
+    "yil": 2010,
+    "gec": 42.3
+   },
+   "yil": [
+    {
+     "yil": 2006,
+     "n": 1.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2007,
+     "n": 8.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2008,
+     "n": 10.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2009,
+     "n": 11.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2010,
+     "n": 26.0,
+     "gec": 42.3
+    },
+    {
+     "yil": 2011,
+     "n": 44.0,
+     "gec": 22.7
+    },
+    {
+     "yil": 2012,
+     "n": 24.0,
+     "gec": 8.3
+    },
+    {
+     "yil": 2013,
+     "n": 20.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2014,
+     "n": 24.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2015,
+     "n": 7.0,
+     "gec": 0.0
+    }
+   ],
+   "gec_satir": 23,
+   "gec_tutar": 6398239.83,
+   "en_uzun_gecikme": 127
+  },
+  {
+   "satici": "SHANGHAI KEHUA BIOENGINEERING CO.,LTD.  (KHB)",
+   "risk": 25.5,
+   "sinif": "Orta",
+   "tutar": 7325764.5,
+   "satir": 70,
+   "gec_duz": 3.63,
+   "sure_std": 72.64965278436945,
+   "kritik_pay": 100.0,
+   "ulke": 6,
+   "en_buyuk_molekul": "HIV 1/2, Colloidal Gold, Diagnostic Kit, Antibody",
+   "en_buyuk_molekul_pay": 91.8,
+   "en_kotu_yil": {
+    "yil": 2014,
+    "gec": 11.1
+   },
+   "yil": [
+    {
+     "yil": 2008,
+     "n": 13.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2009,
+     "n": 4.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2010,
+     "n": 3.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2011,
+     "n": 3.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2012,
+     "n": 14.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2013,
+     "n": 8.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2014,
+     "n": 18.0,
+     "gec": 11.1
+    },
+    {
+     "yil": 2015,
+     "n": 7.0,
+     "gec": 0.0
+    }
+   ],
+   "gec_satir": 2,
+   "gec_tutar": 205457.0,
+   "en_uzun_gecikme": 49
+  },
+  {
+   "satici": "STRIDES ARCOLAB LIMITED",
+   "risk": 25.0,
+   "sinif": "Orta",
+   "tutar": 22485465.06,
+   "satir": 93,
+   "gec_duz": 4.57,
+   "sure_std": 59.593214131883855,
+   "kritik_pay": 91.4,
+   "ulke": 11,
+   "en_buyuk_molekul": "Lamivudine",
+   "en_buyuk_molekul_pay": 56.4,
+   "en_kotu_yil": {
+    "yil": 2014,
+    "gec": 14.3
+   },
+   "yil": [
+    {
+     "yil": 2007,
+     "n": 3.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2008,
+     "n": 4.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2010,
+     "n": 31.0,
+     "gec": 3.2
+    },
+    {
+     "yil": 2011,
+     "n": 24.0,
+     "gec": 4.2
+    },
+    {
+     "yil": 2012,
+     "n": 3.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2013,
+     "n": 12.0,
+     "gec": 0.0
+    },
+    {
+     "yil": 2014,
+     "n": 14.0,
+     "gec": 14.3
+    },
+    {
+     "yil": 2015,
+     "n": 2.0,
+     "gec": 0.0
+    }
+   ],
+   "gec_satir": 4,
+   "gec_tutar": 1210625.44,
+   "en_uzun_gecikme": 58
+  }
+ ],
+ "emniyet_stogu": [
+  {
+   "satici": "Orgenics, Ltd",
+   "sure_medyan": 91.0,
+   "sure_std": 57.9,
+   "gun_%90": 74,
+   "gun_%95": 95,
+   "gun_%98": 119
+  },
+  {
+   "satici": "Aurobindo Pharma Limited",
+   "sure_medyan": 123.0,
+   "sure_std": 71.4,
+   "gun_%90": 91,
+   "gun_%95": 117,
+   "gun_%98": 147
+  },
+  {
+   "satici": "CIPLA LIMITED",
+   "sure_medyan": 133.5,
+   "sure_std": 74.2,
+   "gun_%90": 95,
+   "gun_%95": 122,
+   "gun_%98": 152
+  },
+  {
+   "satici": "SHANGHAI KEHUA BIOENGINEERING CO.,LTD.  (KHB)",
+   "sure_medyan": 69.0,
+   "sure_std": 72.6,
+   "gun_%90": 93,
+   "gun_%95": 120,
+   "gun_%98": 149
+  },
+  {
+   "satici": "STRIDES ARCOLAB LIMITED",
+   "sure_medyan": 116.0,
+   "sure_std": 59.6,
+   "gun_%90": 76,
+   "gun_%95": 98,
+   "gun_%98": 122
+  },
+  {
+   "satici": "EMCURE PHARMACEUTICALS LTD",
+   "sure_medyan": 224.0,
+   "sure_std": 90.2,
+   "gun_%90": 116,
+   "gun_%95": 148,
+   "gun_%98": 185
+  },
+  {
+   "satici": "Standard Diagnostics, Inc.",
+   "sure_medyan": 77.0,
+   "sure_std": 73.4,
+   "gun_%90": 94,
+   "gun_%95": 121,
+   "gun_%98": 151
+  },
+  {
+   "satici": "ABBVIE LOGISTICS (FORMERLY ABBOTT LOGISTICS BV)",
+   "sure_medyan": 117.0,
+   "sure_std": 77.4,
+   "gun_%90": 99,
+   "gun_%95": 127,
+   "gun_%98": 159
+  },
+  {
+   "satici": "Orasure Technologies Inc.",
+   "sure_medyan": 58.0,
+   "sure_std": 91.6,
+   "gun_%90": 117,
+   "gun_%95": 151,
+   "gun_%98": 188
+  },
+  {
+   "satici": "MERCK SHARP & DOHME IDEA GMBH (FORMALLY MERCK SHARP & DOHME B.V.)",
+   "sure_medyan": 132.0,
+   "sure_std": 76.7,
+   "gun_%90": 98,
+   "gun_%95": 126,
+   "gun_%98": 157
+  },
+  {
+   "satici": "CHEMBIO DIAGNOSTIC SYSTEMS, INC.",
+   "sure_medyan": 76.0,
+   "sure_std": 74.7,
+   "gun_%90": 96,
+   "gun_%95": 123,
+   "gun_%98": 153
+  },
+  {
+   "satici": "Trinity Biotech, Plc",
+   "sure_medyan": 78.0,
+   "sure_std": 71.4,
+   "gun_%90": 92,
+   "gun_%95": 117,
+   "gun_%98": 147
+  },
+  {
+   "satici": "MYLAN LABORATORIES LTD (FORMERLY MATRIX LABORATORIES)",
+   "sure_medyan": 127.0,
+   "sure_std": 53.7,
+   "gun_%90": 69,
+   "gun_%95": 88,
+   "gun_%98": 110
+  },
+  {
+   "satici": "HETERO LABS LIMITED",
+   "sure_medyan": 128.0,
+   "sure_std": 48.8,
+   "gun_%90": 63,
+   "gun_%95": 80,
+   "gun_%98": 100
+  },
+  {
+   "satici": "ASPEN PHARMACARE",
+   "sure_medyan": 68.0,
+   "sure_std": 47.2,
+   "gun_%90": 61,
+   "gun_%95": 78,
+   "gun_%98": 97
+  },
+  {
+   "satici": "PHARMACY DIRECT",
+   "sure_medyan": 0.0,
+   "sure_std": 132.8,
+   "gun_%90": 170,
+   "gun_%95": 218,
+   "gun_%98": 273
+  },
+  {
+   "satici": "BRISTOL-MYERS SQUIBB",
+   "sure_medyan": 81.0,
+   "sure_std": 50.1,
+   "gun_%90": 64,
+   "gun_%95": 82,
+   "gun_%98": 103
+  },
+  {
+   "satici": "S. BUYS WHOLESALER",
+   "sure_medyan": 19.0,
+   "sure_std": 55.4,
+   "gun_%90": 71,
+   "gun_%95": 91,
+   "gun_%98": 114
+  },
+  {
+   "satici": "MICRO LABS LIMITED",
+   "sure_medyan": 145.0,
+   "sure_std": 52.9,
+   "gun_%90": 68,
+   "gun_%95": 87,
+   "gun_%98": 109
+  },
+  {
+   "satici": "JSI R&T INSTITUTE, INC.",
+   "sure_medyan": 14.0,
+   "sure_std": 43.5,
+   "gun_%90": 56,
+   "gun_%95": 72,
+   "gun_%98": 89
+  }
+ ],
+ "z": {
+  "%90": 1.2816,
+  "%95": 1.6449,
+  "%98": 2.0537
+ },
+ "ulke": [
+  {
+   "ulke": "South Africa",
+   "satir": 1388,
+   "tutar": 108600820.37,
+   "gec": 8.21,
+   "satici": 12,
+   "kritik": 0.41
+  },
+  {
+   "ulke": "Nigeria",
+   "satir": 267,
+   "tutar": 65514730.67,
+   "gec": 20.97,
+   "satici": 23,
+   "kritik": 0.96
+  },
+  {
+   "ulke": "Vietnam",
+   "satir": 687,
+   "tutar": 56918482.02,
+   "gec": 0.87,
+   "satici": 14,
+   "kritik": 0.7
+  },
+  {
+   "ulke": "Rwanda",
+   "satir": 239,
+   "tutar": 44196935.88,
+   "gec": 2.09,
+   "satici": 18,
+   "kritik": 0.93
+  },
+  {
+   "ulke": "Tanzania",
+   "satir": 218,
+   "tutar": 43944580.56,
+   "gec": 4.59,
+   "satici": 16,
+   "kritik": 0.94
+  },
+  {
+   "ulke": "Zambia",
+   "satir": 142,
+   "tutar": 31045245.09,
+   "gec": 9.15,
+   "satici": 13,
+   "kritik": 0.95
+  },
+  {
+   "ulke": "Kenya",
+   "satir": 78,
+   "tutar": 30124440.28,
+   "gec": 17.95,
+   "satici": 8,
+   "kritik": 1.0
+  },
+  {
+   "ulke": "Haiti",
+   "satir": 342,
+   "tutar": 28040080.88,
+   "gec": 0.58,
+   "satici": 28,
+   "kritik": 0.85
+  },
+  {
+   "ulke": "Côte d'Ivoire",
+   "satir": 258,
+   "tutar": 27320069.28,
+   "gec": 1.16,
+   "satici": 18,
+   "kritik": 0.96
+  },
+  {
+   "ulke": "Uganda",
+   "satir": 206,
+   "tutar": 21339397.12,
+   "gec": 2.91,
+   "satici": 19,
+   "kritik": 0.94
+  },
+  {
+   "ulke": "Mozambique",
+   "satir": 124,
+   "tutar": 20852395.46,
+   "gec": 3.23,
+   "satici": 15,
+   "kritik": 0.91
+  },
+  {
+   "ulke": "Zimbabwe",
+   "satir": 110,
+   "tutar": 13915222.09,
+   "gec": 2.73,
+   "satici": 15,
+   "kritik": 0.93
+  },
+  {
+   "ulke": "Cameroon",
+   "satir": 57,
+   "tutar": 10201175.07,
+   "gec": 3.51,
+   "satici": 11,
+   "kritik": 0.95
+  },
+  {
+   "ulke": "Ethiopia",
+   "satir": 95,
+   "tutar": 8449140.99,
+   "gec": 1.05,
+   "satici": 14,
+   "kritik": 0.98
+  },
+  {
+   "ulke": "Namibia",
+   "satir": 71,
+   "tutar": 3236071.18,
+   "gec": 0.0,
+   "satici": 7,
+   "kritik": 0.92
+  },
+  {
+   "ulke": "Guyana",
+   "satir": 97,
+   "tutar": 3104759.98,
+   "gec": 2.06,
+   "satici": 13,
+   "kritik": 0.98
+  },
+  {
+   "ulke": "Congo, DRC",
+   "satir": 120,
+   "tutar": 2427910.3,
+   "gec": 1.67,
+   "satici": 11,
+   "kritik": 0.42
+  },
+  {
+   "ulke": "Botswana",
+   "satir": 63,
+   "tutar": 1547299.21,
+   "gec": 3.17,
+   "satici": 8,
+   "kritik": 1.0
+  },
+  {
+   "ulke": "South Sudan",
+   "satir": 115,
+   "tutar": 934080.25,
+   "gec": 9.57,
+   "satici": 4,
+   "kritik": 0.44
+  }
+ ]
+}

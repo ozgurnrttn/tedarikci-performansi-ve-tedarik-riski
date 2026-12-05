@@ -1,0 +1,158 @@
+{
+ "ham_satir": 10324,
+ "ham_sutun": 33,
+ "tarih_eksik": {
+  "po_na_rdc": 5404,
+  "po_kaydedilmemis": 328,
+  "pq_on_surec": 2476,
+  "vaat_ayristi": 10324,
+  "teslim_ayristi": 10324
+ },
+ "navlun": {
+  "dogrudan_sayi": 6198,
+  "referanstan_cozulen": 2340,
+  "referans_veren": 2445,
+  "yapisal_eksik": 1786,
+  "eksik_nedenleri": {
+   "Freight Included in Commodity Cost": 1442,
+   "Invoiced Separately": 239,
+   "See DN-N (ID#:N)": 54,
+   "See ASN-N (ID#:N)": 51
+  }
+ },
+ "agirlik": {
+  "dogrudan_sayi": 6372,
+  "referanstan_cozulen": 2319,
+  "yapisal_eksik": 1633
+ },
+ "tarih_hatasi": {
+  "toplam": 23,
+  "gecikme_180_asan": 19,
+  "teslim_po_oncesi": 5,
+  "vaat_po_oncesi": 4
+ },
+ "fiyat": {
+  "sifir_paket_fiyat": 18,
+  "sifir_birim_fiyat": 103,
+  "sifir_tutar": 17,
+  "deger_tutarsizligi": 126
+ },
+ "kanal": {
+  "dogrudan_satir": 4920,
+  "rdc_satir": 5404,
+  "dogrudan_satici": 72,
+  "rdc_satici_adi": [
+   "SCMS from RDC"
+  ]
+ },
+ "olcum": {
+  "tam_gun_tum": 61.3,
+  "tam_gun_dogrudan": 86.5,
+  "tam_gun_rdc": 38.3,
+  "yil_kanal": [
+   {
+    "yil": 2006,
+    "rdc": 0.0,
+    "dogrudan": 100.0
+   },
+   {
+    "yil": 2007,
+    "rdc": 99.1,
+    "dogrudan": 90.6
+   },
+   {
+    "yil": 2008,
+    "rdc": 96.1,
+    "dogrudan": 68.9
+   },
+   {
+    "yil": 2009,
+    "rdc": 80.2,
+    "dogrudan": 66.1
+   },
+   {
+    "yil": 2010,
+    "rdc": 6.1,
+    "dogrudan": 86.5
+   },
+   {
+    "yil": 2011,
+    "rdc": 7.3,
+    "dogrudan": 84.6
+   },
+   {
+    "yil": 2012,
+    "rdc": 15.3,
+    "dogrudan": 93.7
+   },
+   {
+    "yil": 2013,
+    "rdc": 21.8,
+    "dogrudan": 88.9
+   },
+   {
+    "yil": 2014,
+    "rdc": 9.5,
+    "dogrudan": 96.8
+   },
+   {
+    "yil": 2015,
+    "rdc": 7.0,
+    "dogrudan": 94.6
+   }
+  ],
+  "kayit_farki_var": 1908,
+  "tam_gun_kayit_farki_var": 43.7,
+  "tam_gun_kayit_farki_yok": 65.2,
+  "inco": [
+   {
+    "inco": "CIF",
+    "n": 3,
+    "tam": 100.0
+   },
+   {
+    "inco": "CIP",
+    "n": 275,
+    "tam": 97.5
+   },
+   {
+    "inco": "DAP",
+    "n": 9,
+    "tam": 100.0
+   },
+   {
+    "inco": "DDP",
+    "n": 1443,
+    "tam": 72.6
+   },
+   {
+    "inco": "DDU",
+    "n": 15,
+    "tam": 93.3
+   },
+   {
+    "inco": "EXW",
+    "n": 2778,
+    "tam": 90.8
+   },
+   {
+    "inco": "FCA",
+    "n": 397,
+    "tam": 98.5
+   },
+   {
+    "inco": "N/A - From RDC",
+    "n": 5404,
+    "tam": 38.3
+   }
+  ]
+ },
+ "olmayan_alan": [
+  "kusur / ret / kalite kaydi",
+  "siparis iptali",
+  "kismi teslimat",
+  "siparis edilen miktar (yalnizca teslim edilen var)",
+  "sozlesme / anlasma kimligi",
+  "tedarikci degerlendirme notu"
+ ]
+}

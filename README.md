@@ -13,6 +13,19 @@ HTML içine gömülü SVG'dir, tek harici bağlantı kaynak atfıdır.
 | Hacim | 10 324 ham satır · 4 900 doğrudan sevkiyat · 72 tedarikçi · 40 ülke · 542 mn $ |
 | Rapor | `rapor.html` (~174 KB, Türkçe, mobil uyumlu) |
 
+<!-- ozet -->
+## Özet
+
+| | |
+|---|---|
+| **Sorun** | 40 ülkeye HIV ilacı ve test kiti gönderen bir tedarik programında hangi tedarikçinin güvenilir olduğunu ve asıl riskin nerede olduğunu bulmak. |
+| **Yaklaşım** | PEPFAR'ın dokuz yıllık, 542 milyon dolarlık gerçek tedarik kaydında teslim performansını, tedarik süresinin değişkenliğini, fiyat konumunu ve tek kaynak bağımlılığını ölçtüm; bileşik skoru 2.000 farklı ağırlıkla sınadım. |
+| **Bulgu** | Teslim tarihlerinin %86,5'i vaat edilen tarihe birebir eşit, yani performans farkı büyük ölçüde ölçülmemiş. Ölçülebilen asıl risk gecikme değil değişkenlik: tedarik süresinin standart sapması 79 gün, 10 molekülde tek kaynak var. |
+| **Önerilen aksiyon** | Önce teslim tarihini gerçekten ölçmek; emniyet stoğunu ortalamaya değil değişkenliğe göre kurmak; tek kaynaklı 10 molekül için fiyat pazarlığından önce ikinci kaynak bulmak; bileşik skoru sıralama için değil yalnızca uçları ayırmak için kullanmak. |
+
+Ayrıntılı anlatım: [ozgurnurettinozturk.com/tedarikci-performansi-ve-tedarik-riski](https://ozgurnurettinozturk.com/tedarikci-performansi-ve-tedarik-riski)
+<!-- /ozet -->
+
 ## Boru hattı
 
 Sırayla çalıştır. Toplam birkaç dakika sürer; büyük bellek istemez.

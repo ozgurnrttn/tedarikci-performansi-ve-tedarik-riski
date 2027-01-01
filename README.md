@@ -23,7 +23,7 @@ HTML içine gömülü SVG'dir, tek harici bağlantı kaynak atfıdır.
 | **Bulgu** | Teslim tarihlerinin %86,5'i vaat edilen tarihe birebir eşit, yani performans farkı büyük ölçüde ölçülmemiş. Ölçülebilen asıl risk gecikme değil değişkenlik: tedarik süresinin standart sapması 79 gün, 10 molekülde tek kaynak var. |
 | **Önerilen aksiyon** | Önce teslim tarihini gerçekten ölçmek; emniyet stoğunu ortalamaya değil değişkenliğe göre kurmak; tek kaynaklı 10 molekül için fiyat pazarlığından önce ikinci kaynak bulmak; bileşik skoru sıralama için değil yalnızca uçları ayırmak için kullanmak. |
 
-Ayrıntılı anlatım: [ozgurnurettinozturk.com/tedarikci-performansi-ve-tedarik-riski](https://ozgurnurettinozturk.com/projeler/tedarikci-performansi-ve-tedarik-riski)
+Ayrıntılı anlatım: [ozgurnurettinozturk.com/projeler/tedarikci-performansi-ve-tedarik-riski](https://ozgurnurettinozturk.com/projeler/tedarikci-performansi-ve-tedarik-riski)
 <!-- /ozet -->
 
 ## Boru hattı
